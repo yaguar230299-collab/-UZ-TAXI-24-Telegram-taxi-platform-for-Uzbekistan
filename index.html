@@ -13,303 +13,63 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#080808;
-  --panel:#151515;
-  --panel2:#1d1d1d;
-  --gold:#d7ad55;
-  --gold2:#f2d58b;
-  --white:#f7f5ef;
-  --muted:#aaa69b;
-  --line:#393329;
-  --green:#4dbb83;
-  --red:#e16b6b;
+:root{
+  --bg:#080808;--panel:#151515;--gold:#d7ad55;
+  --gold2:#f2d58b;--white:#f7f5ef;--muted:#aaa69b;
+  --line:#393329;--green:#4dbb83;--red:#e16b6b;
 }
-
 *{box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-}
-
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-
-header {
-  padding:25px 20px 24px;
-  background:linear-gradient(145deg,#17140e,#080808 75%);
-  border-bottom:1px solid #493a20;
-}
-
-.header-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  font-family:Montserrat,sans-serif;
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1.5px;
-}
-
+header{padding:25px 20px 24px;background:linear-gradient(145deg,#17140e,#080808 75%);border-bottom:1px solid #493a20}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Montserrat,sans-serif;font-size:25px;font-weight:900;letter-spacing:1.5px}
 .logo span{color:var(--gold)}
-
-.lang {
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold2);
-  border-radius:9px;
-  padding:8px 11px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin:12px 0 0;
-  letter-spacing:.5px;
-}
-
-.hero {
-  margin:17px auto 0;
-  max-width:600px;
-  padding:18px;
-  border:1px solid #5b4724;
-  border-radius:15px;
-  background:linear-gradient(120deg,#282015,#11100d);
-}
-
-.hero strong {
-  display:block;
-  color:var(--gold2);
-  font-family:Montserrat,sans-serif;
-  font-size:15px;
-  letter-spacing:1px;
-}
-
-.hero p {
-  color:#c3bba9;
-  font-size:12px;
-  margin:7px 0 0;
-}
-
-main {
-  max-width:600px;
-  padding:17px;
-  margin:auto;
-}
-
-.nav {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-bottom:17px;
-}
-
-.nav button {
-  padding:13px 7px;
-  background:#171717;
-  color:#bcb6a8;
-  border:1px solid var(--line);
-  border-radius:10px;
-  font-weight:700;
-  font-size:13px;
-}
-
-.nav button.active {
-  background:linear-gradient(120deg,#d9b45e,#a77b2e);
-  color:#15110a;
-  border-color:var(--gold);
-}
-
-.card {
-  background:var(--panel);
-  padding:18px;
-  border-radius:15px;
-  margin-bottom:15px;
-  border:1px solid #302b22;
-  box-shadow:0 8px 25px #0005;
-}
-
-h2 {
-  font-family:Montserrat,sans-serif;
-  font-size:17px;
-  margin:0 0 15px;
-  font-weight:800;
-}
-
-h3 {
-  font-size:14px;
-  margin:0 0 8px;
-}
-
-label {
-  display:block;
-  color:var(--gold2);
-  font-size:12px;
-  margin:13px 0 7px;
-  font-weight:600;
-}
-
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  border:1px solid #403b31;
-  border-radius:10px;
-  background:#101010;
-  color:white;
-  font-size:14px;
-  outline:none;
-}
-
-input:focus,select:focus,textarea:focus {
-  border-color:var(--gold);
-}
-
+.lang{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
+.subtitle{color:var(--muted);font-size:12px;margin:12px 0 0;letter-spacing:.5px}
+.hero{margin:17px auto 0;max-width:600px;padding:18px;border:1px solid #5b4724;border-radius:15px;background:linear-gradient(120deg,#282015,#11100d)}
+.hero strong{display:block;color:var(--gold2);font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:1px}
+.hero p{color:#c3bba9;font-size:12px;margin:7px 0 0}
+main{max-width:600px;padding:17px;margin:auto}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+.nav button{padding:13px 7px;background:#171717;color:#bcb6a8;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px}
+.nav button.active{background:linear-gradient(120deg,#d9b45e,#a77b2e);color:#15110a;border-color:var(--gold)}
+.card{background:var(--panel);padding:18px;border-radius:15px;margin-bottom:15px;border:1px solid #302b22;box-shadow:0 8px 25px #0005}
+h2{font-family:Montserrat,sans-serif;font-size:17px;margin:0 0 15px;font-weight:800}
+h3{font-size:14px;margin:0 0 8px}
+label{display:block;color:var(--gold2);font-size:12px;margin:13px 0 7px;font-weight:600}
+input,select,textarea{width:100%;padding:13px;border:1px solid #403b31;border-radius:10px;background:#101010;color:white;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 input::placeholder,textarea::placeholder{color:#777}
-
-textarea {
-  min-height:75px;
-  resize:vertical;
-}
-
-.primary {
-  width:100%;
-  margin-top:16px;
-  padding:14px;
-  border:0;
-  border-radius:10px;
-  color:#15110a;
-  background:linear-gradient(120deg,#f0d28a,#bd9140);
-  font-weight:800;
-  font-size:14px;
-}
-
-.secondary {
-  width:100%;
-  padding:12px;
-  border-radius:10px;
-  color:var(--gold2);
-  background:#211d15;
-  border:1px solid #66502a;
-  font-weight:700;
-}
-
+textarea{min-height:75px;resize:vertical}
+.primary{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;color:#15110a;background:linear-gradient(120deg,#f0d28a,#bd9140);font-weight:800;font-size:14px}
+.secondary{width:100%;padding:12px;border-radius:10px;color:var(--gold2);background:#211d15;border:1px solid #66502a;font-weight:700}
 button:disabled{opacity:.5;cursor:not-allowed}
-
-.note {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-}
-
+.note{color:var(--muted);font-size:11px;line-height:1.6}
 .hidden{display:none!important}
-
-.trip {
-  background:#171717;
-  border:1px solid #514126;
-  border-radius:13px;
-  padding:15px;
-  margin-bottom:12px;
-}
-
-.trip-route {
-  color:var(--gold2);
-  font-family:Montserrat,sans-serif;
-  font-weight:800;
-  font-size:15px;
-}
-
-.trip-info {
-  color:#c0b9aa;
-  font-size:12px;
-  line-height:1.8;
-  margin-top:9px;
-}
-
-.price {
-  font-size:19px;
-  font-weight:800;
-  color:var(--gold2);
-  margin-top:9px;
-}
-
-.status {
-  font-size:12px;
-  color:var(--green);
-  margin-top:8px;
-}
-
-.divider {
-  height:1px;
-  background:#393329;
-  margin:17px 0;
-}
-
-.section-title {
-  margin:20px 0 12px;
-  font-family:Montserrat,sans-serif;
-  font-size:15px;
-  font-weight:800;
-}
-
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:22px 10px;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.vip {
-  background:linear-gradient(135deg,#2c2416,#12100c);
-  border:1px solid #82652e;
-}
-
+.trip{background:#171717;border:1px solid #514126;border-radius:13px;padding:15px;margin-bottom:12px}
+.trip-route{color:var(--gold2);font-family:Montserrat,sans-serif;font-weight:800;font-size:15px}
+.trip-info{color:#c0b9aa;font-size:12px;line-height:1.8;margin-top:9px}
+.price{font-size:19px;font-weight:800;color:var(--gold2);margin-top:9px}
+.status{font-size:12px;color:var(--green);margin-top:8px}
+.divider{height:1px;background:#393329;margin:17px 0}
+.section-title{margin:20px 0 12px;font-family:Montserrat,sans-serif;font-size:15px;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:13px;line-height:1.6}
+.vip{background:linear-gradient(135deg,#2c2416,#12100c);border:1px solid #82652e}
 .vip h2{color:var(--gold2)}
-
-footer {
-  text-align:center;
-  color:#777064;
-  font-size:11px;
-  padding:22px;
-  border-top:1px solid #29251e;
-}
-
-.toast {
-  position:fixed;
-  bottom:20px;
-  left:16px;
-  right:16px;
-  max-width:550px;
-  margin:auto;
-  background:#252016;
-  border:1px solid var(--gold);
-  padding:14px;
-  border-radius:12px;
-  font-size:13px;
-  z-index:10;
-  display:none;
-}
-
+footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1px solid #29251e}
+.toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:550px;margin:auto;background:#252016;border:1px solid var(--gold);padding:14px;border-radius:12px;font-size:13px;z-index:10;display:none}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="header-top">
     <div class="logo">MANZIL <span>24/7</span></div>
     <button class="lang" onclick="toggleLang()">UZ / RU</button>
   </div>
   <p class="subtitle" id="subtitle">ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ</p>
-
   <div class="hero">
     <strong>ВАШ ПУТЬ — НАША ЗАБОТА</strong>
     <p id="heroText">Находите поездки. Публикуйте маршруты. Путешествуйте удобно.</p>
@@ -317,39 +77,23 @@ footer {
 </header>
 
 <main>
-
   <div class="nav">
     <button id="navSearch" class="active" onclick="showPage('search')">Найти поездку</button>
     <button id="navDriver" onclick="showPage('driver')">Я водитель</button>
   </div>
 
-  <!-- ПОИСК ПОЕЗДОК -->
   <section id="searchPage">
-
     <div class="card">
       <h2 id="searchTitle">Поиск поездки</h2>
-
       <label id="fromLabel">Откуда</label>
       <input id="from" placeholder="Например, Коканд">
-
       <label id="toLabel">Куда</label>
       <input id="to" placeholder="Например, Ташкент">
-
       <label id="dateLabel">Дата отправления (необязательно)</label>
       <input id="searchDate" type="date">
-
-      <button class="primary" id="searchButton" onclick="searchTrips()">
-        Найти поездку
-      </button>
-
-      <button class="secondary" style="margin-top:10px"
-        onclick="subscribeRoute()">
-        🔔 Подписаться на маршрут
-      </button>
-
-      <p class="note" id="subscribeNote">
-        Получайте уведомления о новых поездках по выбранному маршруту.
-      </p>
+      <button class="primary" id="searchButton" onclick="searchTrips()">Найти поездку</button>
+      <button class="secondary" style="margin-top:10px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
+      <p class="note" id="subscribeNote">Получайте уведомления о новых поездках по выбранному маршруту.</p>
     </div>
 
     <div class="section-title" id="availableTitle">Доступные поездки</div>
@@ -357,48 +101,58 @@ footer {
       <div class="card empty">Укажите маршрут и нажмите «Найти поездку».</div>
     </div>
 
+    <div id="bookingCard" class="card hidden">
+      <h2>🚘 Бронирование поездки</h2>
+      <p id="bookingRoute" class="trip-route"></p>
+      <p id="bookingInfo" class="note"></p>
+
+      <label>Ваше имя</label>
+      <input id="passengerName" placeholder="Введите имя">
+
+      <label>Ваш телефон</label>
+      <input id="passengerPhone" type="tel" placeholder="+998 90 123 45 67">
+
+      <label>Количество мест</label>
+      <select id="bookingSeats">
+        <option value="1">1 место</option>
+        <option value="2">2 места</option>
+        <option value="3">3 места</option>
+        <option value="4">4 места</option>
+        <option value="5">5 мест</option>
+        <option value="6">6 мест</option>
+      </select>
+
+      <button class="primary" id="bookingButton" onclick="submitBooking()">Отправить заявку</button>
+      <button class="secondary" style="margin-top:10px" onclick="closeBooking()">Отмена</button>
+      <p class="note">Заявка будет отправлена водителю для подтверждения. Бронирование ещё не означает подтверждение поездки.</p>
+    </div>
   </section>
 
-  <!-- ВОДИТЕЛЬ -->
   <section id="driverPage" class="hidden">
-
     <div class="card">
       <h2 id="registerTitle">Регистрация водителя</h2>
-
       <label id="nameLabel">Ваше имя</label>
       <input id="name" placeholder="Введите имя">
-
       <label id="phoneLabel">Номер телефона</label>
       <input id="phone" type="tel" placeholder="+998 90 123 45 67">
-
       <label id="carLabel">Марка автомобиля</label>
       <input id="car" placeholder="Chevrolet Cobalt">
-
       <label id="numberLabel">Государственный номер машины</label>
       <input id="carNumber" placeholder="01 A 123 BC">
-
-      <button class="primary" id="registerButton" onclick="registerDriver()">
-        Зарегистрироваться
-      </button>
-
+      <button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
       <p class="note">Регистрация бесплатная. Комиссия с поездок не взимается.</p>
     </div>
 
     <div class="card">
       <h2 id="publishTitle">Опубликовать поездку</h2>
-
       <label id="departureLabel">Город отправления</label>
       <input id="departure" placeholder="Коканд">
-
       <label id="destinationLabel">Город назначения</label>
       <input id="destination" placeholder="Ташкент">
-
       <label id="departureTimeLabel">Дата и время отправления</label>
       <input id="departureTime" type="datetime-local">
-
       <label id="priceLabel">Цена за пассажира (сум)</label>
       <input id="price" type="number" min="1" placeholder="100000">
-
       <label id="seatsLabel">Свободные места</label>
       <select id="seats">
         <option value="1">1 место</option>
@@ -408,40 +162,29 @@ footer {
         <option value="5">5 мест</option>
         <option value="6">6 мест</option>
       </select>
-
       <label id="descriptionLabel">Дополнительная информация</label>
       <textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
-
-      <button class="primary" id="publishButton" onclick="publishTrip()">
-        Опубликовать маршрут
-      </button>
-
+      <button class="primary" id="publishButton" onclick="publishTrip()">Опубликовать маршрут</button>
       <p class="note">Публикация обычных маршрутов бесплатная.</p>
     </div>
 
     <div class="card vip">
       <h2>⭐ MANZIL VIP</h2>
-      <p class="note">
-        Премиальное продвижение маршрутов, VIP-подписка и дополнительные возможности появятся после подключения платёжной системы.
-      </p>
+      <p class="note">Премиальное продвижение маршрутов, VIP-подписка и дополнительные возможности появятся после подключения платёжной системы.</p>
     </div>
-
   </section>
-
 </main>
 
 <footer>MANZIL 24/7 · UZBEKISTAN · PREMIUM TRAVEL</footer>
-
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
-const SUPABASE_URL =
-  "https://yuqledjdthrbhzrbmoiu.supabase.co";
+const SUPABASE_URL = "https://yuqledjdthrbhzrbmoiu.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImV4cCI6MjExMjc1MzA1NH0.yov8CKxr6ZvShks12wPNNq9P4f_iJ9ZUGEwiFb9q8Vc";
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1cWxlZGpkdGhyYmh6cmJtb2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzcwNTQsImV4cCI6MjExMjc1MzA1NH0.yov8CKxr6ZvShks12wPNNq9P4f_iJ9ZUGEwiFb9q8Vc";
 
 const tg = window.Telegram?.WebApp;
 
@@ -453,6 +196,7 @@ if (tg) {
 }
 
 let uz = false;
+let selectedTrip = null;
 
 const $ = id => document.getElementById(id);
 
@@ -486,11 +230,7 @@ async function callFunction(name, body) {
   const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(
-      result.error ||
-      result.message ||
-      "Ошибка сервера: " + response.status
-    );
+    throw new Error(result.error || result.message || "Ошибка сервера: " + response.status);
   }
 
   return result;
@@ -499,7 +239,6 @@ async function callFunction(name, body) {
 function showPage(page) {
   $("searchPage").classList.toggle("hidden", page !== "search");
   $("driverPage").classList.toggle("hidden", page !== "driver");
-
   $("navSearch").classList.toggle("active", page === "search");
   $("navDriver").classList.toggle("active", page === "driver");
 }
@@ -521,10 +260,8 @@ async function registerDriver() {
   button.textContent = "Отправка...";
 
   try {
-    const initData = getInitData();
-
     const result = await callFunction("register-driver", {
-      initData,
+      initData: getInitData(),
       full_name: name,
       phone,
       car_name: car,
@@ -537,7 +274,6 @@ async function registerDriver() {
 
     notify("Регистрация водителя успешно сохранена!");
     alert("Добро пожаловать в MANZIL 24/7!");
-
   } catch (error) {
     alert("Ошибка регистрации: " + error.message);
   } finally {
@@ -560,15 +296,10 @@ async function searchTrips() {
   const button = $("searchButton");
   button.disabled = true;
   button.textContent = "Поиск...";
-
-  $("results").innerHTML =
-    '<div class="card empty">Ищем доступные поездки...</div>';
+  $("results").innerHTML = '<div class="card empty">Ищем доступные поездки...</div>';
 
   try {
-    const result = await callFunction("search-trips", {
-      from,
-      to
-    });
+    const result = await callFunction("search-trips", { from, to });
 
     let trips = Array.isArray(result)
       ? result
@@ -577,19 +308,19 @@ async function searchTrips() {
     if (!Array.isArray(trips)) trips = [];
 
     if (date) {
-      trips = trips.filter(trip => {
-        if (!trip.departure_time) return false;
-        return trip.departure_time.slice(0, 10) === date;
-      });
+      trips = trips.filter(trip =>
+        trip.departure_time &&
+        trip.departure_time.slice(0, 10) === date
+      );
     }
 
     renderTrips(trips);
-
   } catch (error) {
-    $("results").innerHTML =
-      '<div class="card empty"></div>';
-    $("results").firstElementChild.textContent =
-      "Не удалось выполнить поиск: " + error.message;
+    $("results").innerHTML = "";
+    const errorBox = document.createElement("div");
+    errorBox.className = "card empty";
+    errorBox.textContent = "Не удалось выполнить поиск: " + error.message;
+    $("results").appendChild(errorBox);
   } finally {
     button.disabled = false;
     button.textContent = uz ? "Safar topish" : "Найти поездку";
@@ -601,8 +332,7 @@ function renderTrips(trips) {
   container.innerHTML = "";
 
   if (!trips.length) {
-    container.innerHTML =
-      '<div class="card empty">По этому маршруту пока нет доступных поездок.</div>';
+    container.innerHTML = '<div class="card empty">По этому маршруту пока нет доступных поездок.</div>';
     return;
   }
 
@@ -621,9 +351,7 @@ function renderTrips(trips) {
     info.className = "trip-info";
 
     const date = trip.departure_time
-      ? new Date(trip.departure_time).toLocaleString(
-          uz ? "uz-UZ" : "ru-RU"
-        )
+      ? new Date(trip.departure_time).toLocaleString(uz ? "uz-UZ" : "ru-RU")
       : "Время не указано";
 
     info.textContent =
@@ -633,17 +361,128 @@ function renderTrips(trips) {
 
     const price = document.createElement("div");
     price.className = "price";
-    price.textContent =
-      Number(trip.price || 0).toLocaleString("ru-RU") + " сум";
+    price.textContent = Number(trip.price || 0).toLocaleString("ru-RU") + " сум";
 
     const seats = document.createElement("div");
     seats.className = "status";
-    seats.textContent =
-      "Свободных мест: " + (trip.available_seats ?? "—");
+    seats.textContent = "Свободных мест: " + (trip.available_seats ?? "—");
 
-    item.append(route, info, price, seats);
+    const bookButton = document.createElement("button");
+    bookButton.className = "primary";
+    bookButton.textContent = uz ? "Joy band qilish" : "Забронировать";
+    bookButton.addEventListener("click", () => openBooking(trip));
+
+    item.append(route, info, price, seats, bookButton);
     container.appendChild(item);
   });
+}
+
+// ОТКРЫТЬ ФОРМУ БРОНИРОВАНИЯ
+function openBooking(trip) {
+  if (!trip.id) {
+    notify("У этой поездки отсутствует номер маршрута. Обратитесь к администратору.");
+    return;
+  }
+
+  selectedTrip = trip;
+
+  $("bookingRoute").textContent =
+    trip.departure_city + " → " + trip.destination_city;
+
+  $("bookingInfo").textContent =
+    "Цена: " + Number(trip.price || 0).toLocaleString("ru-RU") +
+    " сум за место. Свободно мест: " + trip.available_seats;
+
+  const maxSeats = Math.min(Number(trip.available_seats) || 0, 6);
+  const select = $("bookingSeats");
+  select.innerHTML = "";
+
+  for (let i = 1; i <= maxSeats; i++) {
+    const option = document.createElement("option");
+    option.value = String(i);
+    option.textContent = i + (i === 1 ? " место" : " места");
+    select.appendChild(option);
+  }
+
+  if (maxSeats < 1) {
+    notify("Свободных мест больше нет.");
+    return;
+  }
+
+  $("bookingCard").classList.remove("hidden");
+  $("bookingCard").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  if (tg?.initDataUnsafe?.user) {
+    const user = tg.initDataUnsafe.user;
+    if (!$("passengerName").value) {
+      $("passengerName").value =
+        [user.first_name, user.last_name].filter(Boolean).join(" ");
+    }
+  }
+}
+
+function closeBooking() {
+  selectedTrip = null;
+  $("bookingCard").classList.add("hidden");
+}
+
+// ОТПРАВИТЬ БРОНИРОВАНИЕ
+async function submitBooking() {
+  if (!selectedTrip?.id) {
+    notify("Сначала выберите поездку.");
+    return;
+  }
+
+  const name = $("passengerName").value.trim();
+  const phone = $("passengerPhone").value.trim();
+  const seats = Number($("bookingSeats").value);
+
+  if (!name || !phone) {
+    notify("Укажите имя и номер телефона.");
+    return;
+  }
+
+  if (!Number.isInteger(seats) || seats < 1 ||
+      seats > Number(selectedTrip.available_seats)) {
+    notify("Проверьте количество свободных мест.");
+    return;
+  }
+
+  const button = $("bookingButton");
+  button.disabled = true;
+  button.textContent = "Отправка заявки...";
+
+  try {
+    const result = await callFunction("create-booking", {
+      initData: getInitData(),
+      trip_id: selectedTrip.id,
+      passenger_name: name,
+      passenger_phone: phone,
+      seats
+    });
+
+    if (!result.success) {
+      throw new Error(result.error || "Не удалось создать бронирование.");
+    }
+
+    $("bookingCard").classList.add("hidden");
+    selectedTrip = null;
+
+    alert(
+      "Заявка отправлена!\n\n" +
+      "Номер бронирования: " + result.booking_id +
+      "\nСтатус: ожидает подтверждения водителем."
+    );
+
+    notify("Заявка отправлена водителю.");
+    await searchTrips();
+
+  } catch (error) {
+    alert("Ошибка бронирования: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Отправить заявку";
+  }
 }
 
 // ПОДПИСКА НА МАРШРУТ
@@ -657,10 +496,8 @@ async function subscribeRoute() {
   }
 
   try {
-    const initData = getInitData();
-
     const result = await callFunction("subscribe-route", {
-      initData,
+      initData: getInitData(),
       departure_city: from,
       destination_city: to
     });
@@ -670,7 +507,6 @@ async function subscribeRoute() {
     } else {
       throw new Error(result.error || "Не удалось создать подписку.");
     }
-
   } catch (error) {
     alert("Ошибка подписки: " + error.message);
   }
@@ -713,10 +549,8 @@ async function publishTrip() {
   button.textContent = "Публикация...";
 
   try {
-    const initData = getInitData();
-
     const result = await callFunction("create-trip", {
-      initData,
+      initData: getInitData(),
       departure_city: departure,
       destination_city: destination,
       departure_time: departureDate.toISOString(),
@@ -729,7 +563,7 @@ async function publishTrip() {
       throw new Error(result.error || "Маршрут не опубликован.");
     }
 
-    notify("Маршрут успешно отправлен на публикацию!");
+    notify("Маршрут успешно опубликован!");
     alert("Проверьте маршрут через поиск поездок.");
 
     $("departure").value = "";
@@ -827,7 +661,6 @@ function toggleLang() {
   $("registerButton").textContent = t.registerButton;
   $("publishButton").textContent = t.publishButton;
 }
-
 </script>
 </body>
 </html>
