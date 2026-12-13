@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAXI 24</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fa;font-family:Arial,sans-serif;color:#17243a}
+header{background:#10243d;color:white;padding:22px;border-radius:0 0 25px 25px}
+h1{margin:0;font-size:28px}
+h1 span{color:#35a0ff}
+header p{color:#c4d8ed;font-size:13px}
+.lang{float:right;padding:9px;border:0;border-radius:9px}
+main{padding:16px;max-width:600px;margin:auto}
+.search,.driver{background:white;padding:17px;border-radius:17px;margin-bottom:14px}
+label{display:block;font-size:12px;color:#77869a;margin:10px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #dce4ef;border-radius:10px;font-size:15px}
+button{border:0;border-radius:10px;padding:13px;background:#1479e8;color:white;font-weight:bold}
+.search button{width:100%;margin-top:14px}
+h2{font-size:19px}
+.driver{border:1px solid #e5ebf2}
+.route{font-weight:bold;margin:15px 0}
+.info{font-size:13px;color:#718096}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions a{flex:1;text-align:center;padding:11px;border-radius:9px;background:#e8f3ff;color:#126bd2;text-decoration:none;font-size:13px;font-weight:bold}
+.add{width:100%;margin:12px 0 25px}
+</style>
+</head>
+<body>
+<header>
+<button class="lang" onclick="toggleLang()">UZ / RU</button>
+<h1>TAXI <span>24</span></h1>
+<p id="subtitle">Такси по всему Узбекистану</p>
+</header>
+<main>
+<section class="search">
+<h2 id="find">Найти водителя</h2>
+<label id="fromLabel">Откуда</label>
+<input id="from" placeholder="Например, Коканд">
+<label id="toLabel">Куда</label>
+<input id="to" placeholder="Например, Ташкент">
+<label id="typeLabel">Тип поездки</label>
+<select id="type">
+<option value="all">Все поездки</option>
+<option value="city">Городское такси</option>
+<option value="intercity">Междугороднее</option>
+</select>
+<button onclick="searchDrivers()" id="search">Найти водителя</button>
+</section>
+
+<h2 id="driversTitle">Водители</h2>
+<div id="results">
+<div class="driver">
+<b>Пример водителя</b>
+<div class="route">Коканд → Ташкент</div>
+<div class="info">Chevrolet Cobalt · 3 места</div>
+<div class="info">Цена: по договорённости</div>
+<p class="info">Это демонстрационный пример, не реальный водитель.</p>
+</div>
+</div>
+
+<button class="add" onclick="alert('Регистрация водителей будет подключена на следующем этапе')" id="add">
+Я водитель — добавить маршрут
+</button>
+</main>
+<script>
+let uz=false;
+function toggleLang(){
+ uz=!uz;
+ document.getElementById('subtitle').textContent=uz?'O‘zbekiston bo‘ylab taksi':'Такси по всему Узбекистану';
+ document.getElementById('find').textContent=uz?'Haydovchi topish':'Найти водителя';
+ document.getElementById('fromLabel').textContent=uz?'Qayerdan':'Откуда';
+ document.getElementById('toLabel').textContent=uz?'Qayerga':'Куда';
+ document.getElementById('typeLabel').textContent=uz?'Safar turi':'Тип поездки';
+ document.getElementById('search').textContent=uz?'Qidirish':'Найти водителя';
+ document.getElementById('driversTitle').textContent=uz?'Haydovchilar':'Водители';
+ document.getElementById('add').textContent=uz?'Men haydovchiman':'Я водитель — добавить маршрут';
+}
+function searchDrivers(){
+ const a=document.getElementById('from').value;
+ const b=document.getElementById('to').value;
+ alert((uz?'Qidiruv yo‘nalishi: ':'Направление поиска: ')+(a||'—')+' → '+(b||'—')+'. '+(uz?'Haqiqiy haydovchilar bazasi keyingi bosqichda ulanadi.':'База реальных водителей будет подключена на следующем этапе.'));
+}
+</script>
+</body>
+</html>
