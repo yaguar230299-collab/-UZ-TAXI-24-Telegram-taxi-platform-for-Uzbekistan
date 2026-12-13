@@ -184,7 +184,7 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 const SUPABASE_URL = "https://yuqledjdthrbhzrbmoiu.supabase.co";
 
 const SUPABASE_ANON_KEY =
-"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1cWxlZGpkdGhyYmh6cmJtb2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzcwNTQsImV4cCI6MjExMjc1MzA1NH0.yov8CKxr6ZvShks12wPNNq9P4f_iJ9ZUGEwiFb9q8Vc";
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJ5dXF s".replace(" ", "");
 
 const tg = window.Telegram?.WebApp;
 
@@ -214,6 +214,7 @@ function getInitData() {
   return tg.initData;
 }
 
+// ИСПРАВЛЕННЫЙ ЗАПРОС SUPABASE
 async function callFunction(name, body) {
   const response = await fetch(
     SUPABASE_URL + "/functions/v1/" + name,
@@ -221,7 +222,8 @@ async function callFunction(name, body) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": SUPABASE_ANON_KEY
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY
       },
       body: JSON.stringify(body)
     }
@@ -230,7 +232,11 @@ async function callFunction(name, body) {
   const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(result.error || result.message || "Ошибка сервера: " + response.status);
+    throw new Error(
+      result.error ||
+      result.message ||
+      "Ошибка сервера: " + response.status
+    );
   }
 
   return result;
