@@ -21,13 +21,14 @@ label{display:block;font-size:13px;color:#66758a;margin:12px 0 6px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #dce4ef;border-radius:10px;font-size:15px;background:white;color:#17243a}
 textarea{min-height:75px;resize:vertical}
 button{border:0;border-radius:10px;padding:13px;background:#1479e8;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button:disabled{opacity:.6}
 .primary{width:100%;margin-top:15px}
-.secondary{background:#e8f3ff;color:#126bd2}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
 .nav button{background:white;color:#1768ae;border:1px solid #dce8f5}
 .nav button.active{background:#1479e8;color:white;border-color:#1479e8}
 .hidden{display:none}
 .note{font-size:12px;color:#718096;line-height:1.5}
+.trip{border:1px solid #e5ebf2}
 footer{text-align:center;padding:15px;color:#8a98a9;font-size:12px}
 </style>
 </head>
@@ -47,50 +48,48 @@ footer{text-align:center;padding:15px;color:#8a98a9;font-size:12px}
 <section id="searchPage">
 <div class="card">
 <h2 id="searchTitle">Поиск поездки</h2>
-<label id="fromLabel">Откуда</label>
+<label>Откуда</label>
 <input id="from" placeholder="Например, Коканд">
-<label id="toLabel">Куда</label>
+<label>Куда</label>
 <input id="to" placeholder="Например, Ташкент">
-<label id="dateLabel">Дата отправления</label>
+<label>Дата отправления</label>
 <input id="searchDate" type="date">
-<button class="primary" onclick="searchTrips()" id="searchButton">Найти поездку</button>
+<button class="primary" onclick="searchTrips()">Найти поездку</button>
 </div>
-
-<h2 id="tripsTitle">Доступные поездки</h2>
+<h2>Доступные поездки</h2>
 <div id="results">
 <div class="card">
-<b>UZ TAXI 24</b>
-<p class="note">Здесь будут отображаться реальные маршруты водителей после подключения базы данных.</p>
+<p class="note">Здесь будут отображаться реальные маршруты после подключения поиска поездок.</p>
 </div>
 </div>
 </section>
 
 <section id="driverPage" class="hidden">
 <div class="card">
-<h2 id="driverTitle">Регистрация водителя</h2>
-<label id="nameLabel">Ваше имя</label>
+<h2>Регистрация водителя</h2>
+<label>Ваше имя</label>
 <input id="name" placeholder="Введите имя">
-<label id="phoneLabel">Номер телефона</label>
+<label>Номер телефона</label>
 <input id="phone" type="tel" placeholder="+998 90 123 45 67">
-<label id="carLabel">Марка автомобиля</label>
+<label>Марка автомобиля</label>
 <input id="car" placeholder="Chevrolet Cobalt">
-<label id="numberLabel">Государственный номер машины</label>
-<input id="carNumber" placeholder="Например, 01 A 123 BC">
-<button class="primary" onclick="registerDriver()" id="registerButton">Зарегистрироваться</button>
-<p class="note" id="driverNote">После подключения сервера данные будут сохраняться в базе UZ TAXI 24.</p>
+<label>Государственный номер машины</label>
+<input id="carNumber" placeholder="01 A 123 BC">
+<button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
+<p class="note">Регистрация сохраняет данные водителя в базе UZ TAXI 24.</p>
 </div>
 
 <div class="card">
-<h2 id="routeTitle">Добавить маршрут</h2>
-<label id="departureLabel">Город отправления</label>
+<h2>Добавить маршрут</h2>
+<label>Город отправления</label>
 <input id="departure" placeholder="Коканд">
-<label id="destinationLabel">Город назначения</label>
+<label>Город назначения</label>
 <input id="destination" placeholder="Ташкент">
-<label id="timeLabel">Дата и время отправления</label>
+<label>Дата и время отправления</label>
 <input id="departureTime" type="datetime-local">
-<label id="priceLabel">Цена за пассажира (сум)</label>
-<input id="price" type="number" min="0" placeholder="Например, 100000">
-<label id="seatsLabel">Свободные места</label>
+<label>Цена за пассажира (сум)</label>
+<input id="price" type="number" min="0" placeholder="100000">
+<label>Свободные места</label>
 <select id="seats">
 <option value="1">1 место</option>
 <option value="2">2 места</option>
@@ -99,82 +98,133 @@ footer{text-align:center;padding:15px;color:#8a98a9;font-size:12px}
 <option value="5">5 мест</option>
 <option value="6">6 мест</option>
 </select>
-<label id="descriptionLabel">Дополнительная информация</label>
+<label>Дополнительная информация</label>
 <textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
-<button class="primary" onclick="publishTrip()" id="publishButton">Опубликовать маршрут</button>
-<p class="note" id="routeNote">Форма пока демонстрационная. Подключение сохранения маршрутов будет следующим этапом.</p>
+<button class="primary" onclick="publishTrip()">Опубликовать маршрут</button>
+<p class="note">Сохранение маршрутов подключим отдельным серверным этапом.</p>
 </div>
 </section>
 </main>
-
 <footer>UZ TAXI 24 · Узбекистан</footer>
 
 <script>
-const tg=window.Telegram?.WebApp;
+const SUPABASE_URL = "https://yuqledjdthrbhzrbmoiu.supabase.co";
+
+// ВСТАВЬ СЮДА СВОЙ anon / public КЛЮЧ
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1cWxlZGpkdGhyYmh6cmJtb2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzcwNTQsImV4cCI6MjExMjc1MzA1NH0.yov8CKxr6ZvShks12wPNNq9P4f_iJ9ZUGEwiFb9q8Vc";
+
+const tg = window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-let uz=false;
+let uz = false;
+
 function showPage(page){
-document.getElementById('searchPage').classList.toggle('hidden',page!=='search');
-document.getElementById('driverPage').classList.toggle('hidden',page!=='driver');
-document.getElementById('navSearch').classList.toggle('active',page==='search');
-document.getElementById('navDriver').classList.toggle('active',page==='driver');
+ document.getElementById('searchPage').classList.toggle('hidden',page!=='search');
+ document.getElementById('driverPage').classList.toggle('hidden',page!=='driver');
+ document.getElementById('navSearch').classList.toggle('active',page==='search');
+ document.getElementById('navDriver').classList.toggle('active',page==='driver');
+}
+
+async function registerDriver(){
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const car=document.getElementById('car').value.trim();
+ const number=document.getElementById('carNumber').value.trim();
+
+ if(!name||!phone||!car||!number){
+  alert('Заполните все поля регистрации');
+  return;
+ }
+
+ if(SUPABASE_ANON_KEY==="ВСТАВЬ_СЮДА_ANON_PUBLIC_KEY"){
+  alert('Сначала вставьте anon / public ключ Supabase в код приложения.');
+  return;
+ }
+
+ const initData=tg?.initData;
+ if(!initData){
+  alert('Откройте приложение через Telegram, а не через Safari.');
+  return;
+ }
+
+ const button=document.getElementById('registerButton');
+ button.disabled=true;
+ button.textContent='Отправка...';
+
+ try{
+  const response=await fetch(
+   SUPABASE_URL+'/functions/v1/register-driver',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json',
+     'apikey':SUPABASE_ANON_KEY
+    },
+    body:JSON.stringify({
+     initData:initData,
+     full_name:name,
+     phone:phone,
+     car_name:car,
+     car_number:number
+    })
+   }
+  );
+
+  const result=await response.json();
+
+  if(!response.ok||!result.success){
+   throw new Error(result.error||'Ошибка регистрации');
+  }
+
+  alert('Регистрация успешно сохранена!');
+ }catch(error){
+  alert('Ошибка регистрации: '+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent='Зарегистрироваться';
+ }
 }
 
 function searchTrips(){
-const a=document.getElementById('from').value.trim();
-const b=document.getElementById('to').value.trim();
-if(!a||!b){alert(uz?'Iltimos, shaharlarni kiriting':'Укажите город отправления и назначения');return;}
-alert((uz?'Qidiruv: ':'Поиск: ')+a+' → '+b+'. '+(uz?'Haqiqiy safarlar bazasi keyingi bosqichda ulanadi.':'Подключение реальной базы поездок будет следующим этапом.'));
-}
-
-function registerDriver(){
-const name=document.getElementById('name').value.trim();
-const phone=document.getElementById('phone').value.trim();
-const car=document.getElementById('car').value.trim();
-const number=document.getElementById('carNumber').value.trim();
-if(!name||!phone||!car||!number){alert(uz?'Barcha maydonlarni to‘ldiring':'Заполните все поля регистрации');return;}
-alert(uz?'Ro‘yxatdan o‘tish serverga ulangandan keyin ishlaydi':'Регистрация будет работать после подключения сервера. Пока данные не сохранены.');
+ const a=document.getElementById('from').value.trim();
+ const b=document.getElementById('to').value.trim();
+ if(!a||!b){
+  alert('Укажите город отправления и назначения');
+  return;
+ }
+ alert('Поиск реальных поездок подключим следующим этапом.');
 }
 
 function publishTrip(){
-const a=document.getElementById('departure').value.trim();
-const b=document.getElementById('destination').value.trim();
-const time=document.getElementById('departureTime').value;
-const price=document.getElementById('price').value;
-if(!a||!b||!time||!price){alert(uz?'Barcha majburiy maydonlarni to‘ldiring':'Заполните города, дату, время и цену');return;}
-if(new Date(time).getTime()<Date.now()){alert(uz?'Kelajakdagi vaqtni tanlang':'Выберите дату и время в будущем');return;}
-alert(uz?'Yo‘nalish serverga ulangandan keyin e’lon qilinadi':'Форма готова. Сохранение маршрутов подключим следующим этапом. Сейчас маршрут не опубликован.');
+ const a=document.getElementById('departure').value.trim();
+ const b=document.getElementById('destination').value.trim();
+ const time=document.getElementById('departureTime').value;
+ const price=document.getElementById('price').value;
+
+ if(!a||!b||!time||!price){
+  alert('Заполните города, дату, время и цену');
+  return;
+ }
+
+ if(new Date(time).getTime()<Date.now()){
+  alert('Выберите дату и время в будущем');
+  return;
+ }
+
+ alert('Форма готова. Сохранение маршрутов подключим следующим этапом. Маршрут пока не опубликован.');
 }
 
 function toggleLang(){
-uz=!uz;
-const t={
-subtitle:['Такси по всему Узбекистану','O‘zbekiston bo‘ylab taksi'],
-navSearch:['Найти поездку','Safar topish'],
-navDriver:['Я водитель','Men haydovchiman'],
-searchTitle:['Поиск поездки','Safar qidirish'],
-fromLabel:['Откуда','Qayerdan'],
-toLabel:['Куда','Qayerga'],
-dateLabel:['Дата отправления','Jo‘nash sanasi'],
-searchButton:['Найти поездку','Safar topish'],
-tripsTitle:['Доступные поездки','Mavjud safarlar'],
-driverTitle:['Регистрация водителя','Haydovchini ro‘yxatdan o‘tkazish'],
-nameLabel:['Ваше имя','Ismingiz'],
-phoneLabel:['Номер телефона','Telefon raqami'],
-carLabel:['Марка автомобиля','Avtomobil rusumi'],
-numberLabel:['Государственный номер машины','Avtomobil davlat raqami'],
-registerButton:['Зарегистрироваться','Ro‘yxatdan o‘tish'],
-routeTitle:['Добавить маршрут','Yo‘nalish qo‘shish'],
-departureLabel:['Город отправления','Jo‘nash shahri'],
-destinationLabel:['Город назначения','Borish shahri'],
-timeLabel:['Дата и время отправления','Jo‘nash sanasi va vaqti'],
-priceLabel:['Цена за пассажира (сум)','Yo‘lovchi narxi (so‘m)'],
-seatsLabel:['Свободные места','Bo‘sh joylar'],
-descriptionLabel:['Дополнительная информация','Qo‘shimcha ma’lumot'],
-publishButton:['Опубликовать маршрут','Yo‘nalishni e’lon qilish']
-};
-for(const id in t)document.getElementById(id).textContent=t[id][uz?1:0];
+ uz=!uz;
+ const translations={
+  subtitle:['Такси по всему Узбекистану','O‘zbekiston bo‘ylab taksi'],
+  navSearch:['Найти поездку','Safar topish'],
+  navDriver:['Я водитель','Men haydovchiman'],
+  searchTitle:['Поиск поездки','Safar qidirish']
+ };
+ for(const id in translations){
+  document.getElementById(id).textContent=translations[id][uz?1:0];
+ }
 }
 </script>
 </body>
