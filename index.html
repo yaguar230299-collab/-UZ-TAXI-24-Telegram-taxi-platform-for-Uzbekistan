@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>MANZIL 24/7</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -81,12 +82,16 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <section id="searchPage">
 <div class="card">
 <h2 id="searchTitle">Поиск поездки</h2>
-<label id="fromLabel">Откуда</label>
+
+<label id="fromLabel" for="from">Откуда</label>
 <input id="from" placeholder="Например, Коканд">
-<label id="toLabel">Куда</label>
+
+<label id="toLabel" for="to">Куда</label>
 <input id="to" placeholder="Например, Ташкент">
+
 <label>Дата отправления</label>
 <input id="searchDate" type="date">
+
 <button class="primary" id="searchButton" onclick="searchTrips()">Найти поездку</button>
 <button class="secondary" style="margin-top:10px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
 <p class="note">Получайте уведомления о новых поездках по выбранному маршруту.</p>
@@ -101,10 +106,13 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <h2>🚘 Бронирование поездки</h2>
 <p id="bookingRoute" class="trip-route"></p>
 <p id="bookingInfo" class="note"></p>
+
 <label>Ваше имя</label>
 <input id="passengerName" placeholder="Введите имя">
+
 <label>Ваш телефон</label>
 <input id="passengerPhone" type="tel" placeholder="+998 90 123 45 67">
+
 <label>Количество мест</label>
 <select id="bookingSeats">
 <option value="1">1 место</option>
@@ -114,6 +122,7 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <option value="5">5 мест</option>
 <option value="6">6 мест</option>
 </select>
+
 <button class="primary" id="bookingButton" onclick="submitBooking()">Отправить заявку</button>
 <button class="secondary" style="margin-top:10px" onclick="closeBooking()">Отмена</button>
 <p class="note">Заявка ожидает подтверждения водителем.</p>
@@ -121,31 +130,42 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 </section>
 
 <section id="driverPage" class="hidden">
+
 <div class="card">
-<h2>Регистрация водителя</h2>
-<label>Ваше имя</label>
+<h2 id="registerTitle">Регистрация водителя</h2>
+
+<label id="nameLabel" for="name">Ваше имя</label>
 <input id="name" placeholder="Введите имя">
-<label>Номер телефона</label>
+
+<label id="phoneLabel" for="phone">Номер телефона</label>
 <input id="phone" type="tel" placeholder="+998 90 123 45 67">
-<label>Марка автомобиля</label>
+
+<label id="carLabel" for="car">Марка автомобиля</label>
 <input id="car" placeholder="Chevrolet Cobalt">
-<label>Государственный номер машины</label>
+
+<label id="numberLabel" for="carNumber">Государственный номер машины</label>
 <input id="carNumber" placeholder="01 A 123 BC">
+
 <button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
 <p class="note">Регистрация бесплатная. Комиссия с поездок не взимается.</p>
 </div>
 
 <div class="card">
-<h2>Опубликовать поездку</h2>
-<label>Город отправления</label>
+<h2 id="publishTitle">Опубликовать поездку</h2>
+
+<label id="departureLabel" for="departure">Город отправления</label>
 <input id="departure" placeholder="Коканд">
-<label>Город назначения</label>
+
+<label id="destinationLabel" for="destination">Город назначения</label>
 <input id="destination" placeholder="Ташкент">
-<label>Дата и время отправления</label>
+
+<label id="departureTimeLabel" for="departureTime">Дата и время отправления</label>
 <input id="departureTime" type="datetime-local">
-<label>Цена за пассажира (сум)</label>
+
+<label id="priceLabel" for="price">Цена за пассажира (сум)</label>
 <input id="price" type="number" min="1" placeholder="100000">
-<label>Свободные места</label>
+
+<label id="seatsLabel" for="seats">Свободные места</label>
 <select id="seats">
 <option value="1">1 место</option>
 <option value="2">2 места</option>
@@ -154,8 +174,10 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <option value="5">5 мест</option>
 <option value="6">6 мест</option>
 </select>
-<label>Дополнительная информация</label>
+
+<label id="descriptionLabel" for="description">Дополнительная информация</label>
 <textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
+
 <button class="primary" id="publishButton" onclick="publishTrip()">Опубликовать маршрут</button>
 <p class="note">Публикация обычных маршрутов бесплатная.</p>
 </div>
@@ -164,20 +186,19 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <h2>⭐ MANZIL VIP</h2>
 <p class="note">Платное продвижение маршрутов, VIP-подписка и реклама. Подключение оплаты будет отдельным этапом.</p>
 </div>
-</section>
 
+</section>
 </main>
 
 <footer>MANZIL 24/7 · UZBEKISTAN · PREMIUM TRAVEL</footer>
 <div class="toast" id="toast"></div>
 
 <script>
+/* ВАЖНО: функция $ объявляется только один раз */
 const $ = (id) => document.getElementById(id);
 
 /* SUPABASE SETTINGS */
 const SUPABASE_URL = "https://yuqledjdthrbhzrbmoiu.supabase.co";
-
-/* Укажи здесь точный Publishable key из Supabase */
 const SUPABASE_ANON_KEY = "sb_publishable_sKb-ZRaU-SSYMIIh5eSaRw_VPKxKDbA";
 
 const tg = window.Telegram?.WebApp;
@@ -185,6 +206,7 @@ const tg = window.Telegram?.WebApp;
 if (tg) {
   tg.ready();
   tg.expand();
+
   try {
     tg.setHeaderColor("#080808");
     tg.setBackgroundColor("#080808");
@@ -196,16 +218,25 @@ if (tg) {
 let uz = false;
 let selectedTrip = null;
 
-const $ = id => document.getElementById(id);
-
 function notify(message) {
   const box = $("toast");
+  if (!box) {
+    alert(message);
+    return;
+  }
+
   box.textContent = message;
   box.style.display = "block";
+
   clearTimeout(window.toastTimer);
   window.toastTimer = setTimeout(() => {
     box.style.display = "none";
   }, 4000);
+}
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value;
 }
 
 function getInitData() {
@@ -234,13 +265,13 @@ async function callFunction(name, body) {
     }
   );
 
-  const text = await response.text();
+  const responseText = await response.text();
   let result = {};
 
   try {
-    result = text ? JSON.parse(text) : {};
+    result = responseText ? JSON.parse(responseText) : {};
   } catch {
-    result = { error: text || "Сервер вернул неправильный ответ." };
+    result = { error: responseText || "Неправильный ответ сервера." };
   }
 
   if (!response.ok) {
@@ -254,6 +285,7 @@ async function callFunction(name, body) {
   return result;
 }
 
+/* PAGE NAVIGATION */
 function showPage(page) {
   $("searchPage").classList.toggle("hidden", page !== "search");
   $("driverPage").classList.toggle("hidden", page !== "driver");
@@ -274,17 +306,14 @@ async function registerDriver() {
   }
 
   const button = $("registerButton");
-
   if (button.disabled) return;
 
   button.disabled = true;
   button.textContent = "Отправка...";
 
   try {
-    const initData = getInitData();
-
     const result = await callFunction("register-driver", {
-      initData: initData,
+      initData: getInitData(),
       full_name: name,
       phone: phone,
       car_name: car,
@@ -349,6 +378,7 @@ async function searchTrips() {
   } catch (error) {
     console.error(error);
     $("results").textContent = "";
+
     const box = document.createElement("div");
     box.className = "card empty";
     box.textContent = "Ошибка поиска: " + error.message;
@@ -385,9 +415,7 @@ function renderTrips(trips) {
     info.className = "trip-info";
 
     const date = trip.departure_time
-      ? new Date(trip.departure_time).toLocaleString(
-          uz ? "uz-UZ" : "ru-RU"
-        )
+      ? new Date(trip.departure_time).toLocaleString(uz ? "uz-UZ" : "ru-RU")
       : "Время не указано";
 
     info.textContent =
@@ -422,10 +450,7 @@ function openBooking(trip) {
     return;
   }
 
-  const maxSeats = Math.min(
-    Number(trip.available_seats) || 0,
-    6
-  );
+  const maxSeats = Math.min(Number(trip.available_seats) || 0, 6);
 
   if (maxSeats < 1) {
     notify("Свободных мест больше нет.");
@@ -452,10 +477,7 @@ function openBooking(trip) {
   }
 
   $("bookingCard").classList.remove("hidden");
-  $("bookingCard").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  $("bookingCard").scrollIntoView({behavior:"smooth", block:"start"});
 
   if (tg?.initDataUnsafe?.user && !$("passengerName").value) {
     const user = tg.initDataUnsafe.user;
@@ -603,7 +625,7 @@ async function publishTrip() {
       description: description
     });
 
-    if (result.success === false) {
+    if (result.success !== true) {
       throw new Error(result.error || "Маршрут не опубликован.");
     }
 
@@ -630,7 +652,7 @@ async function publishTrip() {
 function toggleLang() {
   uz = !uz;
 
-  const translations = uz ? {
+  const t = uz ? {
     subtitle:"O‘ZBEKISTON BO‘YLAB PREMIUM SAFARLAR",
     hero:"Safar toping. Yo‘nalish joylang. Qulay sayohat qiling.",
     search:"Safar topish",
@@ -680,30 +702,31 @@ function toggleLang() {
     publishButton:"Опубликовать маршрут"
   };
 
-  $("subtitle").textContent = translations.subtitle;
-  $("heroText").textContent = translations.hero;
-  $("navSearch").textContent = translations.search;
-  $("navDriver").textContent = translations.driver;
-  $("searchTitle").textContent = translations.searchTitle;
-  $("fromLabel").textContent = translations.from;
-  $("toLabel").textContent = translations.to;
-  $("availableTitle").textContent = translations.available;
-  $("registerTitle").textContent = translations.register;
-  $("nameLabel").textContent = translations.name;
-  $("phoneLabel").textContent = translations.phone;
-  $("carLabel").textContent = translations.car;
-  $("numberLabel").textContent = translations.number;
-  $("publishTitle").textContent = translations.publish;
-  $("departureLabel").textContent = translations.departure;
-  $("destinationLabel").textContent = translations.destination;
-  $("departureTimeLabel").textContent = translations.time;
-  $("priceLabel").textContent = translations.price;
-  $("seatsLabel").textContent = translations.seats;
-  $("descriptionLabel").textContent = translations.description;
-  $("searchButton").textContent = translations.searchButton;
-  $("registerButton").textContent = translations.registerButton;
-  $("publishButton").textContent = translations.publishButton;
+  setText("subtitle", t.subtitle);
+  setText("heroText", t.hero);
+  setText("navSearch", t.search);
+  setText("navDriver", t.driver);
+  setText("searchTitle", t.searchTitle);
+  setText("fromLabel", t.from);
+  setText("toLabel", t.to);
+  setText("availableTitle", t.available);
+  setText("registerTitle", t.register);
+  setText("nameLabel", t.name);
+  setText("phoneLabel", t.phone);
+  setText("carLabel", t.car);
+  setText("numberLabel", t.number);
+  setText("publishTitle", t.publish);
+  setText("departureLabel", t.departure);
+  setText("destinationLabel", t.destination);
+  setText("departureTimeLabel", t.time);
+  setText("priceLabel", t.price);
+  setText("seatsLabel", t.seats);
+  setText("descriptionLabel", t.description);
+  setText("searchButton", t.searchButton);
+  setText("registerButton", t.registerButton);
+  setText("publishButton", t.publishButton);
 }
 </script>
+
 </body>
 </html>
