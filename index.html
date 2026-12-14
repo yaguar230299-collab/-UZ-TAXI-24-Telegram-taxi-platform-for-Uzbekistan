@@ -1,123 +1,677 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#eef6ff">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#eef5fd">
 <title>MANZIL 24/7</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef5fd;--ink:#18324f;--muted:#71859d;--blue:#287ce8;--blue2:#1763c7;--ice:#e5f1ff;--line:#dce8f5;--white:#fff;--green:#159b70;--shadow:0 16px 42px rgba(43,91,145,.11);--radius:24px}
-*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fafdff 0%,#eaf4ff 38%,#dcecff 72%,#f8fbff 100%);color:var(--ink);font-family:Inter,Arial,sans-serif;overflow-x:hidden;position:relative}
-/* Premium pearl-blue backdrop with subtle architectural route sketches */
-body:before{content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 16% 18%,rgba(255,255,255,.98) 0,rgba(255,255,255,.65) 15%,transparent 38%),radial-gradient(ellipse at 86% 24%,rgba(142,190,245,.32) 0,transparent 34%),radial-gradient(ellipse at 50% 92%,rgba(112,166,230,.22) 0,transparent 42%);filter:blur(3px)}
-body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:linear-gradient(118deg,transparent 0 36%,rgba(255,255,255,.72) 36.2%,rgba(255,255,255,.12) 51%,transparent 63%),linear-gradient(160deg,transparent 0 65%,rgba(255,255,255,.62) 65.2%,transparent 82%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1100' fill='none'%3E%3Cg stroke='%237ba8d5' stroke-width='1.3' opacity='.48'%3E%3Cpath d='M40 220L180 150 300 205 430 120 560 180 700 95 860 160M20 260L180 190 300 245 430 160 560 220 700 135 880 200'/%3E%3Cpath d='M95 760C210 650 245 850 370 735S560 600 660 700 790 820 850 650' stroke-dasharray='7 10'/%3E%3Ccircle cx='95' cy='760' r='9'/%3E%3Ccircle cx='850' cy='650' r='9'/%3E%3Cpath d='M690 330l0-88m-44 44h88m-44-44l-14 44 14 44 14-44-14-44zM690 220l-8 16h16z'/%3E%3Cpath d='M120 420v-90l55-35 55 35v90zm22 0v-56h22v56m18 0v-56h22v56M120 350h110'/%3E%3Cpath d='M570 900l70-42 70 42v82H570zM590 982v-55h24v55m18-55h22v55m18-55h22v55'/%3E%3Cpath d='M40 40h160M40 52h95M700 1040h160M765 1052h95' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,auto, min(100vw,900px) auto;background-position:center,center,center 8%;background-repeat:no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hidden{display:none!important}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.flake{position:absolute;top:-18px;color:#fff;text-shadow:0 1px 5px #9abce6aa;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
-.shell{width:min(100%,720px);margin:auto;min-height:100vh;position:relative;z-index:1;padding-bottom:35px}.topbar{padding:22px 21px 12px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}.brand{font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;letter-spacing:.3px}.brand span{color:var(--blue)}.tagline{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#8094aa;margin-top:5px}.round-btn{width:43px;height:43px;border:1px solid #dce9f7;background:#ffffffd9;color:var(--blue2);border-radius:15px;font-weight:800;box-shadow:0 5px 18px #4b80b21a}
-.screen{padding:10px 18px 24px;animation:appear .38s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.intro{text-align:center;padding:20px 8px 18px}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--blue2);font-size:10px;letter-spacing:1.5px;font-weight:900;background:#e4f1ff;padding:8px 13px;border-radius:30px}.intro h1{font:900 clamp(27px,7vw,39px)/1.13 Montserrat;margin:17px 0 10px;letter-spacing:-1px}.intro p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.65;max-width:390px}
-.visual{height:185px;border-radius:28px;position:relative;overflow:hidden;margin:10px 0 20px;background:linear-gradient(145deg,#dff0ff,#a9d1fa 58%,#e8f5ff);box-shadow:inset 0 1px #ffffffb8,0 16px 35px #4987c52b}.visual:before{content:"";position:absolute;width:340px;height:140px;border-radius:50%;background:#fff8;filter:blur(18px);left:-70px;top:-65px}.visual:after{content:"";position:absolute;inset:auto -10% -72px;height:150px;background:linear-gradient(165deg,#8ab8e8,#d9edff);border-radius:50% 50% 0 0;transform:rotate(-5deg)}.sun{position:absolute;right:45px;top:24px;width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#fff,#d6ecff);box-shadow:0 0 45px #fff}.road{position:absolute;z-index:2;bottom:0;left:0;width:100%;height:74px;background:linear-gradient(170deg,#91a9c3,#637f9e);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.road:after{content:"";position:absolute;left:49%;top:5px;width:3px;height:100%;background:repeating-linear-gradient(to bottom,#fff 0 12px,transparent 12px 23px);transform:rotate(-2deg)}.mountain{position:absolute;z-index:1;bottom:47px;width:0;height:0;border-left:95px solid transparent;border-right:95px solid transparent;border-bottom:105px solid #9fc5e9}.mountain.m1{left:-20px}.mountain.m2{right:-18px;border-bottom-color:#b7d7f3;border-left-width:120px;border-right-width:120px}.car3d{position:absolute;z-index:4;left:50%;bottom:31px;transform:translateX(-50%);font-size:65px;filter:drop-shadow(0 12px 8px #244b7355)}.visual-label{position:absolute;z-index:5;left:17px;top:17px;color:#285b91;font:800 10px Montserrat;letter-spacing:1.2px}
-.panel{background:#ffffffed;border:1px solid #fff;border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);margin-bottom:15px;backdrop-filter:blur(14px)}.panel h2{font:800 18px Montserrat;margin:0 0 7px}.subtext{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 17px}.field{margin:13px 0}.field label{display:block;font-size:11px;color:#536d89;font-weight:800;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#f7faff;border-radius:14px;padding:14px 15px;color:var(--ink);font-size:14px;outline:none;min-height:49px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#80b5f4;background:#fff;box-shadow:0 0 0 3px #dcecff}.field textarea{min-height:85px;resize:vertical}.phone-wrap{display:flex;gap:8px}.phone-code{width:83px;flex:none;text-align:center;background:#edf5ff;border:1px solid var(--line);border-radius:14px;padding:14px 5px;font-weight:800;color:var(--blue2)}
-.primary{width:100%;border:0;border-radius:15px;padding:16px;background:linear-gradient(120deg,#4197f4,#216bd0);color:#fff;font-weight:900;font-size:14px;box-shadow:0 9px 20px #287ce83b;transition:transform .18s,filter .18s}.primary:active{transform:scale(.985);filter:brightness(.97)}.secondary{width:100%;border:1px solid #d7e8fa;border-radius:14px;padding:13px;background:#edf5ff;color:#205fae;font-weight:800}.tiny-note{text-align:center;color:#8b9caf;font-size:10px;line-height:1.55;margin:12px 5px 0}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}.role{border:1.5px solid var(--line);border-radius:18px;padding:16px 10px;background:#f8fbff;text-align:center;color:var(--ink);min-height:112px;transition:.2s}.role .emoji{font-size:30px;display:block;margin-bottom:9px}.role strong{font-size:13px}.role small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.role.selected{border-color:#3989ec;background:linear-gradient(145deg,#eaf4ff,#fff);box-shadow:0 0 0 3px #dcecff}.upload{display:flex;align-items:center;gap:13px;padding:12px;border:1px dashed #b9d3ef;border-radius:16px;background:#f8fbff}.avatar{width:58px;height:58px;border-radius:50%;background:#e2efff;display:grid;place-items:center;font-size:25px;overflow:hidden;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}.upload label{font-size:12px;font-weight:800;color:var(--blue2)}.upload small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.upload input{display:none}
-.header-hero{border-radius:27px;padding:23px 21px;background:linear-gradient(125deg,#fff 0%,#e7f3ff 58%,#cfe5ff 100%);border:1px solid #fff;box-shadow:var(--shadow);position:relative;overflow:hidden;margin:8px 0 17px}.header-hero:after{content:"✦";position:absolute;right:22px;top:12px;font-size:100px;color:#fff9;transform:rotate(15deg)}.header-hero h1{position:relative;z-index:1;font:900 25px/1.2 Montserrat;margin:0 0 9px;max-width:290px}.header-hero p{position:relative;z-index:1;color:#607d9c;font-size:12px;line-height:1.55;max-width:275px;margin:0}.hero-car{position:absolute;right:12px;bottom:6px;font-size:67px;filter:drop-shadow(0 9px 8px #3a689344);z-index:1}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.menu-card{min-height:132px;text-align:left;border:1px solid #fff;border-radius:21px;padding:17px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 9px 25px #4779a51a;color:var(--ink);position:relative;overflow:hidden}.menu-card:active{transform:scale(.985)}.menu-card .ico{font-size:28px;display:block;margin-bottom:13px}.menu-card strong{font:800 13px Montserrat;display:block}.menu-card small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:5px}.menu-card.wide{grid-column:1/-1;min-height:91px;display:flex;align-items:center;gap:15px}.menu-card.wide .ico{margin:0;font-size:32px}.menu-card.wide small{margin-top:4px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 12px}.section-head h2{font:800 17px Montserrat;margin:0}.link-btn{border:0;background:none;color:var(--blue2);font-size:11px;font-weight:800}
-.bottom-nav{position:sticky;bottom:10px;margin:18px 0 0;padding:8px;background:#ffffffed;border:1px solid #fff;border-radius:19px;box-shadow:0 8px 30px #315e8a25;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;backdrop-filter:blur(14px);z-index:10}.bottom-nav button{border:0;background:transparent;border-radius:13px;padding:9px 3px;color:#8294a9;font-size:9px;font-weight:800}.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}.bottom-nav button.active{background:#eaf4ff;color:var(--blue2)}
-.trip{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;margin:11px 0;box-shadow:0 7px 20px #315e8a12}.triptop{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{background:#e9f8f1;color:#13805d;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800}.price{font-size:19px;color:var(--blue2);font-weight:900;text-align:right}.price small{display:block;font-size:9px;color:var(--muted);font-weight:600}.route{display:flex;align-items:center;gap:8px;margin:17px 0}.city{font-size:14px;font-weight:800;min-width:0}.city small{display:block;font-size:9px;color:var(--muted);margin-bottom:5px;letter-spacing:.6px}.route-mid{flex:1;text-align:center;color:var(--blue)}.tripmeta{font-size:11px;color:var(--muted);margin-bottom:12px}.driverline{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center}.driverpic{width:43px;height:43px;border-radius:50%;background:#e9f3ff;display:grid;place-items:center;font-size:20px;overflow:hidden}.driverpic img{width:100%;height:100%;object-fit:cover}.driverinfo{font-size:11px;line-height:1.55}.driverinfo b{font-size:12px}.trip .primary{margin-top:12px;padding:12px}.empty{text-align:center;color:var(--muted);font-size:12px;padding:25px 12px;line-height:1.6}.filter-row{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fff;color:var(--muted);font-size:11px;font-weight:800}.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}.profile-head{display:flex;align-items:center;gap:13px}.profile-head .avatar{width:70px;height:70px}.profile-head h2{margin:0 0 5px}.profile-head p{margin:0;color:var(--muted);font-size:11px}.toast{position:fixed;left:15px;right:15px;bottom:22px;z-index:50;max-width:550px;margin:auto;padding:14px 16px;border-radius:14px;background:#173b60;color:#fff;font-size:12px;box-shadow:0 10px 30px #173b6044;display:none}.back{border:0;background:transparent;color:var(--blue2);font-weight:800;padding:8px 0;margin:0 0 5px}.footer{text-align:center;color:#9aabbd;font-size:9px;letter-spacing:1px;padding:20px 0 5px}
-@media(max-width:370px){.topbar{padding-inline:15px}.screen{padding-inline:13px}.panel{padding:17px}.menu-card{padding:13px}.brand{font-size:21px}}
+:root{
+--bg:#eef5fd;--bg2:#fafdff;--ink:#18324f;--muted:#71859d;
+--blue:#287ce8;--blue2:#1763c7;--ice:#e5f1ff;--line:#dce8f5;
+--white:#fff;--panel:#ffffffed;--field:#f7faff;--soft:#edf5ff;
+--shadow:0 16px 42px rgba(43,91,145,.11);--radius:24px;
+--hero:linear-gradient(125deg,#fff 0%,#e7f3ff 58%,#cfe5ff 100%);
+--card:linear-gradient(145deg,#fff,#edf5ff);
+--nav:#ffffffed;--text2:#607d9c;
+}
+html[data-theme="dark"]{
+color-scheme:dark;
+--bg:#101b2b;--bg2:#142238;--ink:#edf5ff;--muted:#9aacc1;
+--blue:#70b2ff;--blue2:#83bdff;--ice:#1b3049;--line:#2a405a;
+--white:#1b2b40;--panel:#1a2a3fee;--field:#14243a;--soft:#203650;
+--shadow:0 16px 42px rgba(0,0,0,.28);--hero:linear-gradient(125deg,#1b3049,#203d5e 60%,#172b43);
+--card:linear-gradient(145deg,#1c3048,#17283e);
+--nav:#1a2a3fee;--text2:#b2c5dc;
+}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{
+margin:0;min-height:100vh;overflow-x:hidden;position:relative;
+background:linear-gradient(145deg,var(--bg2),var(--bg) 55%,var(--ice));
+color:var(--ink);font-family:Inter,Arial,sans-serif;transition:background .3s,color .3s
+}
+body:before{
+content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;
+background:radial-gradient(ellipse at 16% 18%,rgba(255,255,255,.55),transparent 38%),
+radial-gradient(ellipse at 86% 24%,rgba(80,145,220,.17),transparent 34%),
+radial-gradient(ellipse at 50% 92%,rgba(80,145,220,.12),transparent 42%);
+filter:blur(3px)
+}
+body:after{
+content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1100' fill='none'%3E%3Cg stroke='%237ba8d5' stroke-width='1.3' opacity='.48'%3E%3Cpath d='M40 220L180 150 300 205 430 120 560 180 700 95 860 160M20 260L180 190 300 245 430 160 560 220 700 135 880 200'/%3E%3Cpath d='M95 760C210 650 245 850 370 735S560 600 660 700 790 820 850 650' stroke-dasharray='7 10'/%3E%3Ccircle cx='95' cy='760' r='9'/%3E%3Ccircle cx='850' cy='650' r='9'/%3E%3Cpath d='M690 330v-88m-44 44h88m-44-44l-14 44 14 44 14-44-14-44z'/%3E%3C/g%3E%3C/svg%3E");
+background-size:min(100vw,900px) auto;background-position:center 8%;background-repeat:no-repeat
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.hidden{display:none!important}
+.shell{width:min(100%,720px);margin:auto;min-height:100vh;position:relative;z-index:1;padding-bottom:35px}
+.topbar{padding:22px 21px 12px;display:flex;align-items:center;justify-content:space-between}
+.language-bar{justify-content:flex-end;padding:18px 20px 4px}
+.language-switch{display:flex;gap:6px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #4b80b21a}
+.language-choice{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:10px 12px;font-size:11px;font-weight:900}
+.language-choice.active{background:var(--blue);color:#fff}
+.screen{padding:10px 18px 24px;animation:appear .38s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.flake{position:absolute;top:-18px;color:#fff;text-shadow:0 1px 5px #9abce6aa;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+.intro{text-align:center;padding:20px 8px 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--blue2);font-size:10px;letter-spacing:1.5px;font-weight:900;background:var(--ice);padding:8px 13px;border-radius:30px}
+.intro h1{font:900 clamp(27px,7vw,39px)/1.13 Montserrat;margin:17px 0 10px;letter-spacing:-1px}
+.intro p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.65;max-width:390px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);margin-bottom:15px;backdrop-filter:blur(14px)}
+.panel h2{font:800 18px Montserrat;margin:0 0 7px}
+.subtext{color:var(--muted);font-size:12px;line-height:1.55;margin:0 0 17px}
+.field{margin:13px 0}
+.field label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin:0 0 7px}
+.field input,.field select,.field textarea{
+width:100%;border:1px solid var(--line);background:var(--field);border-radius:14px;
+padding:14px 15px;color:var(--ink);font-size:14px;outline:none;min-height:49px
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--ice)}
+.field textarea{min-height:85px;resize:vertical}
+.phone-wrap{display:flex;gap:8px}
+.phone-code{width:83px;flex:none;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 5px;font-weight:800;color:var(--blue2)}
+.primary{width:100%;border:0;border-radius:15px;padding:16px;background:linear-gradient(120deg,#4197f4,#216bd0);color:#fff;font-weight:900;font-size:14px;box-shadow:0 9px 20px #287ce83b}
+.primary:active{transform:scale(.985)}
+.secondary{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--soft);color:var(--blue2);font-weight:800}
+.tiny-note{text-align:center;color:var(--muted);font-size:10px;line-height:1.55;margin:12px 5px 0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.role{
+border:1.5px solid var(--line);border-radius:18px;padding:20px 10px;
+background:var(--field);text-align:center;color:var(--ink);min-height:88px;
+transition:.2s;display:grid;place-items:center
+}
+.role strong{font-size:15px}
+.role.selected{border-color:var(--blue);background:var(--ice);box-shadow:0 0 0 3px var(--ice)}
+.upload{display:flex;align-items:center;gap:13px;padding:12px;border:1px dashed var(--line);border-radius:16px;background:var(--field)}
+.avatar{width:58px;height:58px;border-radius:50%;background:var(--ice);display:grid;place-items:center;font-size:25px;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.upload label{font-size:12px;font-weight:800;color:var(--blue2)}
+.upload small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.upload input{display:none}
+.header-hero{border-radius:27px;padding:23px 21px;background:var(--hero);border:1px solid var(--line);box-shadow:var(--shadow);margin:8px 0 17px;min-height:115px}
+.header-hero h1{font:900 25px/1.2 Montserrat;margin:0 0 9px}
+.header-hero p{color:var(--text2);font-size:12px;line-height:1.55;margin:0}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.menu-card{min-height:132px;text-align:left;border:1px solid var(--line);border-radius:21px;padding:17px;background:var(--card);box-shadow:0 9px 25px #4779a51a;color:var(--ink);position:relative}
+.menu-card:active{transform:scale(.985)}
+.menu-card .ico{font-size:28px;display:block;margin-bottom:13px}
+.menu-card strong{font:800 13px Montserrat;display:block}
+.menu-card small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:5px}
+.menu-card.wide{grid-column:1/-1;min-height:91px;display:flex;align-items:center;gap:15px}
+.menu-card.wide .ico{margin:0;font-size:32px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 12px}
+.section-head h2{font:800 17px Montserrat;margin:0}
+.bottom-nav{position:sticky;bottom:10px;margin:18px 0 0;padding:8px;background:var(--nav);border:1px solid var(--line);border-radius:19px;box-shadow:0 8px 30px #315e8a25;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;backdrop-filter:blur(14px);z-index:10}
+.bottom-nav button{border:0;background:transparent;border-radius:13px;padding:9px 3px;color:var(--muted);font-size:9px;font-weight:800}
+.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}
+.bottom-nav button.active{background:var(--ice);color:var(--blue2)}
+.trip{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:11px 0;box-shadow:0 7px 20px #315e8a12}
+.triptop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pill{background:#e9f8f1;color:#13805d;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800}
+.price{font-size:19px;color:var(--blue2);font-weight:900;text-align:right}
+.price small{display:block;font-size:9px;color:var(--muted);font-weight:600}
+.route{display:flex;align-items:center;gap:8px;margin:17px 0}
+.city{font-size:14px;font-weight:800;min-width:0}
+.city small{display:block;font-size:9px;color:var(--muted);margin-bottom:5px;letter-spacing:.6px}
+.route-mid{flex:1;text-align:center;color:var(--blue)}
+.tripmeta{font-size:11px;color:var(--muted);margin-bottom:12px}
+.driverline{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:10px;align-items:center}
+.driverpic{width:43px;height:43px;border-radius:50%;background:var(--ice);display:grid;place-items:center;font-size:20px;overflow:hidden}
+.driverpic img{width:100%;height:100%;object-fit:cover}
+.driverinfo{font-size:11px;line-height:1.55}
+.driverinfo b{font-size:12px}
+.trip .primary{margin-top:12px;padding:12px}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:25px 12px;line-height:1.6}
+.filter-row{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}
+.filter{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:800}
+.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.profile-head{display:flex;align-items:center;gap:13px}
+.profile-head .avatar{width:70px;height:70px}
+.profile-head h2{margin:0 0 5px}
+.profile-head p{margin:0;color:var(--muted);font-size:11px}
+.toast{position:fixed;left:15px;right:15px;bottom:22px;z-index:50;max-width:550px;margin:auto;padding:14px 16px;border-radius:14px;background:#173b60;color:#fff;font-size:12px;box-shadow:0 10px 30px #173b6044;display:none}
+.back{border:0;background:transparent;color:var(--blue2);font-weight:800;padding:8px 0;margin:0 0 5px}
+.footer{text-align:center;color:var(--muted);font-size:9px;letter-spacing:1px;padding:20px 0 5px}
+.language-spacer{flex:1}
+.welcome-screen{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(8px,2vh,18px)}
+.welcome-greeting{text-align:center;font:800 clamp(27px,7vw,36px)/1.2 Montserrat;color:var(--ink);margin:0 8px 16px}
+.welcome-copy{text-align:center;padding:34px 18px 38px;position:relative;border:1px solid var(--line);border-radius:32px;background:var(--panel);box-shadow:0 28px 75px rgba(55,105,165,.15);backdrop-filter:blur(20px);overflow:hidden;margin-bottom:18px}
+.welcome-copy:before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:25px;pointer-events:none}
+.welcome-copy h1{margin:0;position:relative}
+.welcome-copy h1 span{display:inline-block;font:700 clamp(40px,10.5vw,58px)/1.18 Cinzel,Georgia,serif;letter-spacing:1.7px;background:linear-gradient(105deg,#174b83,#3988d8 42%,#163f70 72%,#6aa8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="dark"] .welcome-copy h1 span{background:linear-gradient(105deg,#8dc7ff,#d3eaff 48%,#6faeff);-webkit-background-clip:text;background-clip:text}
+.welcome-copy p{font:700 clamp(17px,4.4vw,20px)/1.45 Montserrat;color:var(--text2);margin:18px 0 0}
+.phone-panel{width:100%;max-width:520px;margin:0 auto}
+.phone-panel h2{font-size:17px}
+.welcome-screen .field{margin-top:12px}
+.welcome-screen .primary{margin-top:7px}
+.theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 16px}
+.theme-choice{padding:12px 4px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--ink);font-size:11px;font-weight:800}
+.theme-choice.active{border-color:var(--blue);background:var(--ice);color:var(--blue2)}
+@media(max-width:370px){.topbar{padding-inline:15px}.screen{padding-inline:13px}.panel{padding:17px}.menu-card{padding:13px}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="shell">
+<header class="topbar language-bar">
+<div class="language-spacer"></div>
+<div class="language-switch">
+<button type="button" id="langRu" class="language-choice active" onclick="setLanguage('ru')">РУССКИЙ</button>
+<button type="button" id="langUz" class="language-choice" onclick="setLanguage('uz')">O‘ZBEKCHA</button>
+</div>
+</header>
 
-.language-bar{justify-content:flex-end;padding:18px 20px 4px}.language-spacer{flex:1}.language-switch{display:flex;gap:6px;padding:4px;background:#ffffffc9;border:1px solid #dce8f5;border-radius:14px;box-shadow:0 5px 18px #4b80b21a}.language-choice{border:0;border-radius:10px;background:transparent;color:#71859d;padding:10px 12px;font-size:11px;font-weight:900}.language-choice.active{background:#287ce8;color:#fff;box-shadow:0 4px 12px #287ce833}
-.welcome-screen{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(8px,2vh,18px)}.welcome-greeting{text-align:center;font:800 clamp(27px,7vw,36px)/1.2 Montserrat,sans-serif;letter-spacing:-.6px;color:#18324f;margin:0 8px 16px;text-shadow:0 3px 18px rgba(255,255,255,.9)}.welcome-copy{text-align:center;padding:34px 18px 38px;position:relative;border:1px solid rgba(255,255,255,.88);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(235,245,255,.42));box-shadow:0 28px 75px rgba(55,105,165,.15),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(130,175,220,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden}.welcome-copy:before{content:"";position:absolute;inset:9px;border:1px solid rgba(122,164,207,.16);border-radius:25px;pointer-events:none}.welcome-copy:after{content:"✧";position:absolute;right:25px;top:15px;color:rgba(74,130,190,.30);font-size:27px;pointer-events:none}.welcome-copy h1{font:800 clamp(34px,8.5vw,48px)/1.16 Montserrat,sans-serif;letter-spacing:-.8px;margin:0;color:#18324f;text-shadow:0 2px 18px rgba(255,255,255,.8);position:relative}.welcome-copy h1 span{display:inline-block;font:700 clamp(40px,10.5vw,58px)/1.18 Cinzel,Georgia,serif;letter-spacing:1.7px;margin-top:8px;background:linear-gradient(105deg,#174b83 0%,#3988d8 42%,#163f70 72%,#6aa8e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 5px rgba(54,105,159,.16))}.welcome-copy p{font:700 clamp(17px,4.4vw,20px)/1.45 Montserrat,sans-serif;color:#607f9f;margin:18px 0 0}.phone-panel{width:100%;max-width:520px;margin:0 auto}.phone-panel h2{font-size:17px}.welcome-screen .field{margin-top:12px}.welcome-screen .primary{margin-top:7px}.header-hero{min-height:115px}.header-hero:after{content:none}.header-hero h1{max-width:none}.header-hero p{max-width:none}
-</style></head>
-<body><div id="snow"></div><div class="shell">
-<header class="topbar language-bar"><div class="language-spacer"></div><div class="language-switch" role="group" aria-label="Выбор языка"><button type="button" id="langRu" class="language-choice active" onclick="setLanguage('ru')">РУССКИЙ</button><button type="button" id="langUz" class="language-choice" onclick="setLanguage('uz')">O‘ZBEKCHA</button></div></header>
-
-<!-- PHONE SCREEN -->
 <section id="phoneScreen" class="screen welcome-screen">
- <div class="welcome-greeting" id="welcomeGreeting">Добро пожаловать</div><div class="welcome-copy"><h1 id="welcomeBrand"><span>MANZIL 24/7</span></h1><p id="welcomeSubtitle">Ваш путь начинается отсюда</p></div>
- <div class="panel phone-panel"><h2 id="phoneTitle">Введите номер телефона</h2><div class="field"><label id="phoneLabel">Номер телефона</label><div class="phone-wrap"><div class="phone-code">+998</div><input id="phoneInput" type="tel" inputmode="tel" placeholder="90 123 45 67" maxlength="12"></div></div><button class="primary" id="phoneContinue" onclick="continuePhone()">Продолжить <span>→</span></button></div>
+<div class="welcome-greeting" id="welcomeGreeting">Добро пожаловать</div>
+<div class="welcome-copy">
+<h1 id="welcomeBrand"><span>MANZIL 24/7</span></h1>
+<p id="welcomeSubtitle">Ваш путь начинается отсюда</p>
+</div>
+<div class="panel phone-panel">
+<h2 id="phoneTitle">Введите номер телефона</h2>
+<div class="field">
+<label id="phoneLabel">Номер телефона</label>
+<div class="phone-wrap"><div class="phone-code">+998</div><input id="phoneInput" type="tel" inputmode="tel" placeholder="90 123 45 67" maxlength="12"></div>
+</div>
+<button class="primary" id="phoneContinue" onclick="continuePhone()">Продолжить →</button>
+</div>
 </section>
 
-<!-- REGISTRATION SCREEN: ROLE + PROFILE IN ONE FORM -->
 <section id="registerScreen" class="screen hidden">
- <button class="back" onclick="goBackToPhone()">← Назад</button>
- <div class="intro" style="padding-top:8px"><span class="eyebrow">ШАГ 2 · РЕГИСТРАЦИЯ</span><h1>Создайте<br>свой профиль</h1><p>Выберите роль и заполните данные. Позже вы сможете добавить вторую роль.</p></div>
- <div class="panel"><h2>Кем вы будете пользоваться MANZIL?</h2><p class="subtext">Выберите основную роль. Её можно будет изменить или дополнить в профиле.</p>
-  <div class="role-grid"><button type="button" class="role selected" id="rolePassenger" onclick="selectRole('passenger')"><span class="emoji">🧳</span><strong>Я пассажир</strong><small>Ищу поездки</small></button><button type="button" class="role" id="roleDriver" onclick="selectRole('driver')"><span class="emoji">🚘</span><strong>Я водитель</strong><small>Предлагаю поездки</small></button></div>
-  <div class="field"><label>Фотография профиля</label><label class="upload" for="photoInput"><span class="avatar" id="photoPreview">👤</span><span><label style="margin:0;color:var(--blue2)">Добавить фотографию</label><small>Необязательно · JPG или PNG</small></span></label><input id="photoInput" type="file" accept="image/*" onchange="previewPhoto(event)"></div>
-  <div class="field"><label>Имя и фамилия</label><input id="regName" placeholder="Введите ваше имя"></div>
-  <div class="field"><label>Номер телефона</label><input id="regPhone" type="tel" placeholder="+998 90 123 45 67"></div>
-  <div id="driverFields" class="hidden"><div class="field"><label>Марка и модель автомобиля</label><input id="regCar" placeholder="Chevrolet Cobalt"></div><div class="field"><label>Государственный номер автомобиля</label><input id="regCarNumber" placeholder="01 A 123 BC"></div></div>
-  <button class="primary" id="finishRegBtn" onclick="finishRegistration()">Завершить регистрацию →</button><p class="tiny-note">Продолжая, вы подтверждаете правильность указанных данных.</p>
- </div>
+<button class="back" onclick="goBackToPhone()">← Назад</button>
+<div class="intro" style="padding-top:8px">
+<span class="eyebrow">ШАГ 2 · РЕГИСТРАЦИЯ</span>
+<h1>Создайте свой профиль</h1>
+<p>Выберите роль и заполните данные. Позже можно добавить вторую роль.</p>
+</div>
+<div class="panel">
+<h2>Кем вы будете пользоваться MANZIL?</h2>
+<p class="subtext">Выберите основную роль.</p>
+<div class="role-grid">
+<button type="button" class="role selected" id="rolePassenger" onclick="selectRole('passenger')"><strong>Я пассажир</strong></button>
+<button type="button" class="role" id="roleDriver" onclick="selectRole('driver')"><strong>Я водитель</strong></button>
+</div>
+<div class="field">
+<label>Фотография профиля</label>
+<label class="upload" for="photoInput">
+<span class="avatar" id="photoPreview">👤</span>
+<span><span style="color:var(--blue2);font-size:12px;font-weight:800">Добавить фотографию</span><small>Необязательно · JPG или PNG</small></span>
+</label>
+<input id="photoInput" type="file" accept="image/*" onchange="previewPhoto(event)">
+</div>
+<div class="field"><label>Имя и фамилия</label><input id="regName" placeholder="Введите ваше имя"></div>
+<div class="field"><label>Номер телефона</label><input id="regPhone" type="tel" placeholder="+998 90 123 45 67"></div>
+<div id="driverFields" class="hidden">
+<div class="field"><label>Марка и модель автомобиля</label><input id="regCar" placeholder="Chevrolet Cobalt"></div>
+<div class="field"><label>Государственный номер автомобиля</label><input id="regCarNumber" placeholder="01 A 123 BC"></div>
+</div>
+<button class="primary" id="finishRegBtn" onclick="finishRegistration()">Завершить регистрацию →</button>
+<p class="tiny-note">Продолжая, вы подтверждаете правильность указанных данных.</p>
+</div>
 </section>
 
-<!-- HOME SCREEN -->
 <section id="homeScreen" class="screen hidden">
- <div class="header-hero"><h1 id="welcomeTitle">Добро пожаловать!</h1><p id="homeSubtitle">Ваш путь начинается отсюда</p></div>
- <div class="section-head"><h2>Что будем делать?</h2></div>
- <div class="menu-grid">
-  <button class="menu-card" onclick="openPage('search')"><span class="ico">🔎</span><strong>Найти поездку</strong><small>Маршруты и свободные места</small></button>
-  <button class="menu-card" onclick="openPage('ads')"><span class="ico">📢</span><strong>Все объявления</strong><small>Водители и пассажиры</small></button>
-  <button class="menu-card" onclick="openPage('publish')"><span class="ico">🛣️</span><strong>Создать объявление</strong><small>Предложить поездку или попутчика</small></button>
-  <button class="menu-card" onclick="openPage('profile')"><span class="ico">👤</span><strong>Мой профиль</strong><small>Данные и роли</small></button>
-  <button class="menu-card wide" onclick="openPage('vip')"><span class="ico">⭐</span><span><strong>MANZIL VIP</strong><small>Продвижение маршрутов и преимущества</small></span></button>
- </div>
- <div class="bottom-nav"><button class="active" onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div>
+<div class="header-hero"><h1 id="welcomeTitle">Добро пожаловать!</h1><p id="homeSubtitle">Ваш путь начинается отсюда</p></div>
+<div class="section-head"><h2>Что будем делать?</h2></div>
+<div class="menu-grid">
+<button class="menu-card" onclick="openPage('search')"><span class="ico">🔎</span><strong>Найти поездку</strong><small>Маршруты и свободные места</small></button>
+<button class="menu-card" onclick="openPage('ads')"><span class="ico">📢</span><strong>Все объявления</strong><small>Водители и пассажиры</small></button>
+<button class="menu-card" onclick="openPage('publish')"><span class="ico">🛣️</span><strong>Создать объявление</strong><small>Предложить поездку или попутчика</small></button>
+<button class="menu-card" onclick="openPage('profile')"><span class="ico">👤</span><strong>Мой профиль</strong><small>Данные и роли</small></button>
+<button class="menu-card wide" onclick="openPage('vip')"><span class="ico">⭐</span><span><strong>MANZIL VIP</strong><small>Продвижение маршрутов и преимущества</small></span></button>
+</div>
+<div class="bottom-nav">
+<button class="active" onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button>
+</div>
 </section>
 
-<!-- SEARCH -->
-<section id="searchScreen" class="screen hidden"><button class="back" onclick="openPage('home')">← Главная</button><div class="intro"><h1>Найдём вашу поездку</h1><p>Укажите маршрут и выберите подходящий вариант.</p></div><div class="panel"><div class="field"><label>Откуда</label><input id="from" placeholder="Например, Коканд"></div><div class="field"><label>Куда</label><input id="to" placeholder="Например, Ташкент"></div><div class="field"><label>Дата поездки</label><input id="searchDate" type="date"></div><button class="primary" id="searchBtn" onclick="searchTrips()">Найти маршруты</button><button class="secondary" style="margin-top:9px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button></div><div id="results"><div class="empty">Введите маршрут, чтобы увидеть поездки.</div></div><div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button class="active"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div></section>
+<section id="searchScreen" class="screen hidden">
+<button class="back" onclick="openPage('home')">← Главная</button>
+<div class="intro"><h1>Найдём вашу поездку</h1><p>Укажите маршрут и выберите подходящий вариант.</p></div>
+<div class="panel">
+<div class="field"><label>Откуда</label><input id="from" placeholder="Например, Коканд"></div>
+<div class="field"><label>Куда</label><input id="to" placeholder="Например, Ташкент"></div>
+<div class="field"><label>Дата поездки</label><input id="searchDate" type="date"></div>
+<button class="primary" id="searchBtn" onclick="searchTrips()">Найти маршруты</button>
+<button class="secondary" style="margin-top:9px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
+</div>
+<div id="results"><div class="empty">Введите маршрут, чтобы увидеть поездки.</div></div>
+<div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button class="active"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div>
+</section>
 
-<!-- ALL ADS -->
-<section id="adsScreen" class="screen hidden"><button class="back" onclick="openPage('home')">← Главная</button><div class="intro"><h1>Все объявления</h1><p>Общий поток предложений от участников MANZIL.</p></div><div class="filter-row"><button class="filter active" data-filter="all" onclick="setAdFilter('all',this)">Все</button><button class="filter" data-filter="drivers" onclick="setAdFilter('drivers',this)">Водители</button><button class="filter" data-filter="passengers" onclick="setAdFilter('passengers',this)">Пассажиры</button></div><div id="adsResults"><div class="empty">Объявления появятся после подключения серверной выдачи.</div></div><div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button class="active"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div></section>
+<section id="adsScreen" class="screen hidden">
+<button class="back" onclick="openPage('home')">← Главная</button>
+<div class="intro"><h1>Все объявления</h1><p>Общий поток предложений от участников MANZIL.</p></div>
+<div class="filter-row">
+<button class="filter active" onclick="setAdFilter('all',this)">Все</button>
+<button class="filter" onclick="setAdFilter('drivers',this)">Водители</button>
+<button class="filter" onclick="setAdFilter('passengers',this)">Пассажиры</button>
+</div>
+<div id="adsResults"><div class="empty">Объявления появятся после подключения серверной выдачи.</div></div>
+<div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button class="active"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div>
+</section>
 
-<!-- PUBLISH -->
-<section id="publishScreen" class="screen hidden"><button class="back" onclick="openPage('home')">← Главная</button><div class="intro"><h1>Создать объявление</h1><p>Расскажите о своей поездке или о том, куда хотите отправиться.</p></div><div class="panel"><div class="role-grid"><button class="role selected" id="publishDriverChoice" onclick="setPublishType('driver')"><span class="emoji">🚘</span><strong>Я водитель</strong><small>Предлагаю поездку</small></button><button class="role" id="publishPassengerChoice" onclick="setPublishType('passenger')"><span class="emoji">🧳</span><strong>Я пассажир</strong><small>Ищу попутчиков</small></button></div><div id="driverPublishFields"><div class="field"><label>Город отправления</label><input id="departure" placeholder="Коканд"></div><div class="field"><label>Город назначения</label><input id="destination" placeholder="Ташкент"></div><div class="field"><label>Дата и время отправления</label><input id="departureTime" type="datetime-local"></div><div class="field"><label>Цена за пассажира (сум)</label><input id="price" type="number" min="1" placeholder="100000"></div><div class="field"><label>Свободные места</label><select id="seats"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div><div class="field"><label>Дополнительная информация</label><textarea id="description" placeholder="Например, выезд с автовокзала"></textarea></div><button class="primary" id="publishBtn" onclick="publishTrip()">Опубликовать маршрут</button></div><div id="passengerPublishFields" class="hidden"><p class="subtext">Пассажирские объявления требуют отдельной серверной функции и таблицы. Интерфейс подготовлен, но отправка не будет имитироваться до подключения backend.</p><div class="field"><label>Откуда</label><input id="passFrom" placeholder="Коканд"></div><div class="field"><label>Куда</label><input id="passTo" placeholder="Ташкент"></div><div class="field"><label>Когда планируете поездку</label><input id="passWhen" type="datetime-local"></div><div class="field"><label>Количество пассажиров</label><select id="passSeats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div><button class="primary" onclick="notify('Публикация пассажирских объявлений будет включена после настройки серверной части.')">Подготовить объявление</button></div></div><div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div></section>
+<section id="publishScreen" class="screen hidden">
+<button class="back" onclick="openPage('home')">← Главная</button>
+<div class="intro"><h1>Создать объявление</h1><p>Расскажите о своей поездке или о том, куда хотите отправиться.</p></div>
+<div class="panel">
+<div class="role-grid">
+<button class="role selected" id="publishDriverChoice" onclick="setPublishType('driver')"><strong>Я водитель</strong></button>
+<button class="role" id="publishPassengerChoice" onclick="setPublishType('passenger')"><strong>Я пассажир</strong></button>
+</div>
+<div id="driverPublishFields">
+<div class="field"><label>Город отправления</label><input id="departure" placeholder="Коканд"></div>
+<div class="field"><label>Город назначения</label><input id="destination" placeholder="Ташкент"></div>
+<div class="field"><label>Дата и время отправления</label><input id="departureTime" type="datetime-local"></div>
+<div class="field"><label>Цена за пассажира (сум)</label><input id="price" type="number" min="1" placeholder="100000"></div>
+<div class="field"><label>Свободные места</label><select id="seats"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="field"><label>Дополнительная информация</label><textarea id="description" placeholder="Например, выезд с автовокзала"></textarea></div>
+<button class="primary" id="publishBtn" onclick="publishTrip()">Опубликовать маршрут</button>
+</div>
+<div id="passengerPublishFields" class="hidden">
+<p class="subtext">Пассажирские объявления требуют отдельной серверной функции и таблицы. Отправка пока не имитируется.</p>
+<div class="field"><label>Откуда</label><input id="passFrom" placeholder="Коканд"></div>
+<div class="field"><label>Куда</label><input id="passTo" placeholder="Ташкент"></div>
+<div class="field"><label>Когда планируете поездку</label><input id="passWhen" type="datetime-local"></div>
+<div class="field"><label>Количество пассажиров</label><select id="passSeats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<button class="primary" onclick="notify('Публикация пассажирских объявлений будет включена после настройки серверной части.')">Подготовить объявление</button>
+</div>
+</div>
+<div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div>
+</section>
 
-<!-- PROFILE -->
-<section id="profileScreen" class="screen hidden"><button class="back" onclick="openPage('home')">← Главная</button><div class="panel"><div class="profile-head"><div class="avatar" id="profileAvatar">👤</div><div><h2 id="profileDisplayName">Мой профиль</h2><p id="profileRoleText">Участник MANZIL 24/7</p></div></div><div class="field"><label>Имя и фамилия</label><input id="profileName" placeholder="Имя"></div><div class="field"><label>Телефон</label><input id="profilePhone" placeholder="+998..."></div><button class="secondary" onclick="saveProfile()">Сохранить профиль</button><div class="section-head"><h2>Мои роли</h2></div><div class="role-grid"><button class="role" id="profilePassengerRole" onclick="addRole('passenger')"><span class="emoji">🧳</span><strong>Пассажир</strong><small>Добавить роль</small></button><button class="role" id="profileDriverRole" onclick="addRole('driver')"><span class="emoji">🚘</span><strong>Водитель</strong><small>Добавить роль</small></button></div><button class="secondary" onclick="toggleSnow()" id="snowToggle">❄️ Снег: включён</button></div><div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button class="active"><span>☺</span>Профиль</button></div></section>
+<section id="profileScreen" class="screen hidden">
+<button class="back" onclick="openPage('home')">← Главная</button>
+<div class="panel">
+<div class="profile-head"><div class="avatar" id="profileAvatar">👤</div><div><h2 id="profileDisplayName">Мой профиль</h2><p id="profileRoleText">Участник MANZIL 24/7</p></div></div>
+<div class="field"><label>Имя и фамилия</label><input id="profileName" placeholder="Имя"></div>
+<div class="field"><label>Телефон</label><input id="profilePhone" placeholder="+998..."></div>
+<button class="secondary" onclick="saveProfile()">Сохранить профиль</button>
+<div class="section-head"><h2>Мои роли</h2></div>
+<div class="role-grid">
+<button class="role" id="profilePassengerRole" onclick="addRole('passenger')"><strong>Пассажир</strong></button>
+<button class="role" id="profileDriverRole" onclick="addRole('driver')"><strong>Водитель</strong></button>
+</div>
+<div class="section-head"><h2>Оформление приложения</h2></div>
+<p class="subtext">Выберите тему оформления. Автоматический режим переключает тему по местному времени телефона.</p>
+<div class="theme-options">
+<button class="theme-choice" id="themeAuto" onclick="setThemeMode('auto')">Авто</button>
+<button class="theme-choice" id="themeLight" onclick="setThemeMode('light')">☀️ Светлая</button>
+<button class="theme-choice" id="themeDark" onclick="setThemeMode('dark')">🌙 Тёмная</button>
+</div>
+<button class="secondary" onclick="toggleSnow()" id="snowToggle">❄️ Снег: включён</button>
+</div>
+<div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button class="active"><span>☺</span>Профиль</button></div>
+</section>
 
-<!-- VIP -->
-<section id="vipScreen" class="screen hidden"><button class="back" onclick="openPage('home')">← Главная</button><div class="intro"><span class="eyebrow">✦ MANZIL VIP</span><h1>Больше возможностей</h1><p>Продвигайте маршруты и выделяйте свои объявления.</p></div><div class="panel"><h2>⭐ MANZIL VIP</h2><p class="subtext">Стоимость и условия устанавливает администратор. Оплата активируется только после ручной проверки поступления средств.</p><button class="primary" onclick="notify('Подключение оплаты будет доступно после настройки платежной функции.')">Подробнее о подписке</button></div><div class="panel"><h2>Продвижение маршрута</h2><p class="subtext">Поднимите своё объявление выше в списке.</p><button class="secondary" onclick="notify('Продвижение будет доступно после подключения платежной функции.')">Продвинуть маршрут</button></div><div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div></section>
+<section id="vipScreen" class="screen hidden">
+<button class="back" onclick="openPage('home')">← Главная</button>
+<div class="intro"><span class="eyebrow">✦ MANZIL VIP</span><h1>Больше возможностей</h1><p>Продвигайте маршруты и выделяйте свои объявления.</p></div>
+<div class="panel"><h2>⭐ MANZIL VIP</h2><p class="subtext">Стоимость и условия устанавливает администратор. Оплата активируется только после ручной проверки поступления средств.</p><button class="primary" onclick="notify('Подключение оплаты будет доступно после настройки платежной функции.')">Подробнее о подписке</button></div>
+<div class="panel"><h2>Продвижение маршрута</h2><p class="subtext">Поднимите своё объявление выше в списке.</p><button class="secondary" onclick="notify('Продвижение будет доступно после подключения платежной функции.')">Продвинуть маршрут</button></div>
+<div class="bottom-nav"><button onclick="openPage('home')"><span>⌂</span>Главная</button><button onclick="openPage('search')"><span>⌕</span>Поиск</button><button onclick="openPage('ads')"><span>▤</span>Объявления</button><button onclick="openPage('profile')"><span>☺</span>Профиль</button></div>
+</section>
 
-<div class="footer">MANZIL 24/7 · UZBEKISTAN · PREMIUM TRAVEL</div></div><div class="toast" id="toast"></div>
+<div class="footer">MANZIL 24/7 · UZBEKISTAN · PREMIUM TRAVEL</div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
 const $=id=>document.getElementById(id);
 const SUPABASE_URL='https://yuqledjdthrbhzrbmoiu.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_sKb-ZRaU-SSYMIIh5eSaRw_VPKxKDbA';
-const tg=window.Telegram?.WebApp;let selectedRole='passenger',publishType='driver',photoData='',currentPhone='',currentPage='phone',profile={},snowOn=true,adFilter='all',currentLang='ru';
-if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#eef5fd');tg.setBackgroundColor('#eef5fd');}catch(e){}}
-function notify(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.style.display='none',3600)}
-function getInitData(){if(!tg?.initData)throw new Error('Откройте приложение через Telegram.');return tg.initData}
-async function callFunction(name,body){const r=await fetch(SUPABASE_URL+'/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify(body)});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{data={error:raw}}if(!r.ok)throw new Error(data.error||data.message||'Ошибка сервера: '+r.status);return data}
-function showScreen(id){['phoneScreen','registerScreen','homeScreen','searchScreen','adsScreen','publishScreen','profileScreen','vipScreen'].forEach(x=>$(x).classList.toggle('hidden',x!==id));currentPage=id.replace('Screen','').toLowerCase();window.scrollTo({top:0,behavior:'smooth'})}
-function continuePhone(){const digits=$('phoneInput').value.replace(/\D/g,'');if(digits.length<9||digits.length>12)return notify('Введите корректный номер телефона.');currentPhone='+998'+digits.slice(-9);$('regPhone').value=currentPhone;const u=tg?.initDataUnsafe?.user;if(u&&!$('regName').value)$('regName').value=[u.first_name,u.last_name].filter(Boolean).join(' ');showScreen('registerScreen')}
+const tg=window.Telegram?.WebApp;
+
+let selectedRole='passenger',publishType='driver',photoData='',currentPhone='',profile={},snowOn=true,adFilter='all',currentLang='ru';
+let themeMode='auto',driverRegistrationComplete=false;
+
+const storageKey='manzil24_settings_'+(tg?.initDataUnsafe?.user?.id||'telegram');
+const profileKey='manzil24_ui_'+(tg?.initDataUnsafe?.user?.id||'telegram');
+
+function readSettings(){
+try{
+const s=JSON.parse(localStorage.getItem(storageKey)||'{}');
+snowOn=s.snow!==false;
+themeMode=['auto','light','dark'].includes(s.theme)?s.theme:'auto';
+}catch(e){}
+}
+function saveSettings(){
+try{localStorage.setItem(storageKey,JSON.stringify({snow:snowOn,theme:themeMode}))}catch(e){}
+}
+function applyTheme(){
+const dark=themeMode==='dark'||(themeMode==='auto'&&(new Date().getHours()<7||new Date().getHours()>=19));
+document.documentElement.dataset.theme=dark?'dark':'light';
+const color=dark?'#101b2b':'#eef5fd';
+document.querySelector('meta[name="theme-color"]').content=color;
+if(tg){try{tg.setHeaderColor(color);tg.setBackgroundColor(color)}catch(e){}}
+['auto','light','dark'].forEach(x=>$('theme'+x[0].toUpperCase()+x.slice(1))?.classList.toggle('active',themeMode===x));
+}
+function setThemeMode(mode){
+themeMode=mode;saveSettings();applyTheme();
+notify(mode==='auto'?'Тема будет меняться автоматически.':mode==='dark'?'Включена тёмная тема.':'Включена светлая тема.');
+}
+function toggleSnow(){
+snowOn=!snowOn;
+$('snow').style.display=snowOn?'block':'none';
+$('snowToggle').textContent='❄️ Снег: '+(snowOn?'включён':'выключен');
+saveSettings();
+}
+function createSnow(){
+const root=$('snow');root.replaceChildren();
+for(let i=0;i<24;i++){
+const f=document.createElement('span');f.className='flake';f.textContent='❄';
+f.style.left=Math.random()*100+'%';
+f.style.opacity=(.25+Math.random()*.65).toFixed(2);
+f.style.fontSize=(7+Math.random()*10)+'px';
+f.style.animationDuration=(9+Math.random()*15)+'s';
+f.style.animationDelay=(-Math.random()*20)+'s';
+root.append(f);
+}
+root.style.display=snowOn?'block':'none';
+if($('snowToggle'))$('snowToggle').textContent='❄️ Снег: '+(snowOn?'включён':'выключен');
+}
+function notify(m){
+const t=$('toast');t.textContent=m;t.style.display='block';
+clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.style.display='none',4200);
+}
+function getInitData(){
+if(!tg?.initData)throw new Error('Откройте приложение через Telegram.');
+return tg.initData;
+}
+async function callFunction(name,body){
+const r=await fetch(SUPABASE_URL+'/functions/v1/'+name,{
+method:'POST',
+headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+body:JSON.stringify(body)
+});
+const raw=await r.text();let data={};
+try{data=raw?JSON.parse(raw):{}}catch(e){data={error:raw}}
+if(!r.ok)throw new Error(data.error||data.message||'Ошибка сервера: '+r.status);
+return data;
+}
+function showScreen(id){
+['phoneScreen','registerScreen','homeScreen','searchScreen','adsScreen','publishScreen','profileScreen','vipScreen'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function continuePhone(){
+const digits=$('phoneInput').value.replace(/\D/g,'');
+if(digits.length<9||digits.length>12)return notify('Введите корректный номер телефона.');
+currentPhone='+998'+digits.slice(-9);
+$('regPhone').value=currentPhone;
+const u=tg?.initDataUnsafe?.user;
+if(u&&!$('regName').value)$('regName').value=[u.first_name,u.last_name].filter(Boolean).join(' ');
+showScreen('registerScreen');
+}
 function goBackToPhone(){showScreen('phoneScreen')}
-function selectRole(role){selectedRole=role;$('rolePassenger').classList.toggle('selected',role==='passenger');$('roleDriver').classList.toggle('selected',role==='driver');$('driverFields').classList.toggle('hidden',role!=='driver')}
-function previewPhoto(e){const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return notify('Выберите изображение.');if(f.size>5*1024*1024)return notify('Размер фотографии не должен превышать 5 МБ.');photoData='';const reader=new FileReader();reader.onload=()=>{photoData=String(reader.result||'');$('photoPreview').innerHTML='';const img=document.createElement('img');img.src=photoData;$('photoPreview').appendChild(img)};reader.readAsDataURL(f)}
-async function finishRegistration(){const name=$('regName').value.trim(),phone=$('regPhone').value.trim(),car=$('regCar').value.trim(),number=$('regCarNumber').value.trim();if(name.length<2)return notify('Введите имя и фамилию.');if(phone.replace(/\D/g,'').length<9)return notify('Проверьте номер телефона.');if(selectedRole==='driver'&&(!car||!number))return notify('Укажите автомобиль и государственный номер.');const b=$('finishRegBtn');b.disabled=true;b.textContent='Сохраняем профиль…';try{const initData=getInitData();const p=await callFunction('sync-profile',{initData,full_name:name,phone,photo_data:photoData||undefined,role:selectedRole});if(!p.success)throw new Error(p.error||'Не удалось сохранить профиль.');if(selectedRole==='driver'){const d=await callFunction('register-driver',{initData,full_name:name,phone,car_model:car,car_number:number,photo_data:photoData||undefined});if(!d.success)throw new Error(d.error||'Не удалось зарегистрировать водителя.')}profile={name,phone,role:selectedRole,photo:photoData,car,number};try{localStorage.setItem('manzil24_ui_'+(tg?.initDataUnsafe?.user?.id||'telegram'),JSON.stringify({name,phone,role:selectedRole,registered:true}))}catch(e){}enterHome()}catch(e){notify('Ошибка регистрации: '+e.message)}finally{b.disabled=false;b.textContent='Завершить регистрацию →'}}
-function enterHome(){const name=profile.name||$('regName').value.trim()||'путешественник';$('welcomeTitle').textContent=currentLang==='uz'?'Xush kelibsiz, '+name.split(' ')[0]+'!':'Добро пожаловать, '+name.split(' ')[0]+'!';$('profileDisplayName').textContent=name;$('profileRoleText').textContent=profile.role==='driver'?'Водитель MANZIL':'Пассажир MANZIL';$('profileName').value=name;$('profilePhone').value=profile.phone||currentPhone;if(profile.photo){$('profileAvatar').innerHTML='<img src="'+profile.photo+'">'}else $('profileAvatar').textContent='👤';showScreen('homeScreen')}
-function openPage(page){const map={home:'homeScreen',search:'searchScreen',ads:'adsScreen',publish:'publishScreen',profile:'profileScreen',vip:'vipScreen'};if(!map[page])return;showScreen(map[page]);if(page==='profile'){ $('profileName').value=profile.name||$('profileName').value;$('profilePhone').value=profile.phone||$('profilePhone').value}}
-function getDriver(t){const d=t.drivers||t.driver||{};return Array.isArray(d)?d[0]||{}:d}
-function fmtDate(v){if(!v)return'Время не указано';const d=new Date(v);return isNaN(d)?'Время не указано':d.toLocaleString('ru-RU',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'})}
-function renderTrips(trips){const c=$('results');c.replaceChildren();if(!trips.length){c.innerHTML='<div class="empty">По этому маршруту пока нет поездок.</div>';return}trips.forEach(t=>{const d=getDriver(t),card=document.createElement('div');card.className='trip';const top=document.createElement('div');top.className='triptop';const badge=document.createElement('span');badge.className='pill';badge.textContent='Свободно мест: '+(t.available_seats??'—');const price=document.createElement('div');price.className='price';price.textContent=Number(t.price||0).toLocaleString('ru-RU');const sm=document.createElement('small');sm.textContent='сум за место';price.append(sm);top.append(badge,price);const route=document.createElement('div');route.className='route';route.innerHTML='<div class="city"><small>ОТПРАВЛЕНИЕ</small></div><div class="route-mid">··· 🚘 ···</div><div class="city"><small>ПРИБЫТИЕ</small></div>';route.children[0].append(document.createTextNode(t.departure_city||'—'));route.children[2].append(document.createTextNode(t.destination_city||'—'));const meta=document.createElement('div');meta.className='tripmeta';meta.textContent='◷ '+fmtDate(t.departure_time);const driver=document.createElement('div');driver.className='driverline';const pic=document.createElement('div');pic.className='driverpic';if(d.photo_url){const im=document.createElement('img');im.src=d.photo_url;im.onerror=()=>pic.textContent='👤';pic.append(im)}else pic.textContent='👤';const info=document.createElement('div');info.className='driverinfo';const b=document.createElement('b');b.textContent=d.full_name||'Водитель MANZIL';const line=document.createElement('div');line.textContent=(d.car_model||d.car_name||'Автомобиль не указан')+' · '+(d.car_number||'номер не указан');info.append(b,line);driver.append(pic,info);const book=document.createElement('button');book.className='primary';book.textContent='Забронировать';book.onclick=()=>bookingPrompt(t);card.append(top,route,meta,driver,book);c.append(card)})}
-async function searchTrips(){const from=$('from').value.trim(),to=$('to').value.trim(),date=$('searchDate').value;if(!from||!to)return notify('Укажите города отправления и назначения.');const b=$('searchBtn');b.disabled=true;$('results').innerHTML='<div class="empty">Ищем поездки…</div>';try{const r=await callFunction('search-trips',{from,to});let list=Array.isArray(r)?r:r.trips||r.data||r.results||[];if(date)list=list.filter(t=>t.departure_time?.slice(0,10)===date);renderTrips(list)}catch(e){$('results').textContent='Ошибка поиска: '+e.message}finally{b.disabled=false}}
-async function bookingPrompt(t){const name=prompt('Ваше имя',profile.name||'');if(name===null)return;const phone=prompt('Ваш телефон',profile.phone||currentPhone||'');if(phone===null)return;const seats=Number(prompt('Количество мест (доступно '+t.available_seats+')','1'));if(!name.trim()||!phone.trim()||!Number.isInteger(seats)||seats<1||seats>Number(t.available_seats))return notify('Проверьте данные бронирования.');try{const r=await callFunction('create-booking',{initData:getInitData(),trip_id:t.id,passenger_name:name.trim(),passenger_phone:phone.trim(),seats});if(!r.success)throw new Error(r.error||'Ошибка бронирования');notify('Заявка отправлена водителю.');searchTrips()}catch(e){notify('Ошибка бронирования: '+e.message)}}
-async function subscribeRoute(){const from=$('from').value.trim(),to=$('to').value.trim();if(!from||!to)return notify('Укажите города маршрута.');try{const r=await callFunction('subscribe-route',{initData:getInitData(),departure_city:from,destination_city:to});if(!r.success)throw new Error(r.error||'Ошибка подписки');notify(r.message||'Подписка создана.')}catch(e){notify('Ошибка подписки: '+e.message)}}
-function setPublishType(type){publishType=type;$('publishDriverChoice').classList.toggle('selected',type==='driver');$('publishPassengerChoice').classList.toggle('selected',type==='passenger');$('driverPublishFields').classList.toggle('hidden',type!=='driver');$('passengerPublishFields').classList.toggle('hidden',type!=='passenger')}
-async function publishTrip(){const departure=$('departure').value.trim(),destination=$('destination').value.trim(),time=$('departureTime').value,price=Number($('price').value),seats=Number($('seats').value),description=$('description').value.trim();if(!departure||!destination||!time||!price)return notify('Заполните обязательные поля.');const dt=new Date(time);if(departure.toLowerCase()===destination.toLowerCase()||isNaN(dt)||dt<=new Date()||price<=0)return notify('Проверьте города, время и цену.');const b=$('publishBtn');b.disabled=true;try{const r=await callFunction('create-trip',{initData:getInitData(),departure_city:departure,destination_city:destination,departure_time:dt.toISOString(),price,available_seats:seats,description});if(!r.success)throw new Error(r.error||'Публикация не выполнена');notify('Маршрут успешно опубликован!');['departure','destination','departureTime','price','description'].forEach(id=>$(id).value='')}catch(e){notify('Ошибка публикации: '+e.message)}finally{b.disabled=false}}
-async function saveProfile(){const name=$('profileName').value.trim(),phone=$('profilePhone').value.trim();if(name.length<2||phone.length<5)return notify('Введите имя и телефон.');try{const r=await callFunction('sync-profile',{initData:getInitData(),full_name:name,phone});if(!r.success)throw new Error(r.error||'Не удалось сохранить');profile.name=name;profile.phone=phone;$('profileDisplayName').textContent=name;notify('Профиль сохранён.')}catch(e){notify('Ошибка: '+e.message)}}
-function addRole(role){if(role==='passenger'){notify('Роль пассажира доступна.');return}notify('Для добавления роли водителя заполните данные автомобиля в регистрации водителя. Дополнительная серверная операция будет подключена отдельно.')}
-function setAdFilter(filter,btn){adFilter=filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));$('adsResults').innerHTML='<div class="empty">Для показа объявлений '+(filter==='all'?'всех участников':filter==='drivers'?'водителей':'пассажиров')+' требуется подключить серверную выдачу. Объявления водителей берутся из маршрутов; пассажирские объявления требуют отдельной серверной реализации.</div>'}
-function toggleSnow(){snowOn=!snowOn;$('snow').style.display=snowOn?'block':'none';$('snowToggle').textContent='❄️ Снег: '+(snowOn?'включён':'выключен')}
-function createSnow(){const root=$('snow');for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.opacity=(.25+Math.random()*.65).toFixed(2);f.style.fontSize=(7+Math.random()*10)+'px';f.style.animationDuration=(9+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*20)+'s';root.append(f)}}
-const translations={
-'Добро пожаловать':'Xush kelibsiz','MANZIL 24/7':'MANZIL 24/7','Ваш путь начинается отсюда':'Sayohatingiz shu yerdan boshlanadi','Введите номер телефона':'Telefon raqamingizni kiriting','Номер телефона':'Telefon raqami','Продолжить':'Davom etish','Назад':'Orqaga','ШАГ 2 · РЕГИСТРАЦИЯ':'2-QADAM · RO‘YXatdan O‘TISH','Создайте':'Yarating','свой профиль':'profilingizni','Выберите роль и заполните данные. Позже вы сможете добавить вторую роль.':'Rolni tanlang va ma’lumotlarni to‘ldiring. Keyinroq ikkinchi rolni ham qo‘shishingiz mumkin.','Кем вы будете пользоваться MANZIL?':'MANZIL’dan kim sifatida foydalanasiz?','Выберите основную роль. Её можно будет изменить или дополнить в профиле.':'Asosiy rolni tanlang. Uni keyin profilingizda o‘zgartirishingiz yoki to‘ldirishingiz mumkin.','Я пассажир':'Men yo‘lovchiman','Ищу поездки':'Safar izlayman','Я водитель':'Men haydovchiman','Предлагаю поездки':'Safar taklif qilaman','Фотография профиля':'Profil rasmi','Добавить фотографию':'Rasm qo‘shish','Необязательно · JPG или PNG':'Ixtiyoriy · JPG yoki PNG','Имя и фамилия':'Ism va familiya','Введите ваше имя':'Ismingizni kiriting','Марка и модель автомобиля':'Avtomobil markasi va modeli','Государственный номер автомобиля':'Avtomobil davlat raqami','Завершить регистрацию':'Ro‘yxatdan o‘tishni yakunlash','Сохраняем профиль…':'Profil saqlanmoqda…','Главная':'Bosh sahifa','Поиск':'Qidirish','Объявления':'E’lonlar','Профиль':'Profil','Что будем делать?':'Bugun nima qilamiz?','Найти поездку':'Safar topish','Маршруты и свободные места':'Yo‘nalishlar va bo‘sh joylar','Все объявления':'Barcha e’lonlar','Водители и пассажиры':'Haydovchilar va yo‘lovchilar','Создать объявление':'E’lon yaratish','Предложить поездку или попутчика':'Safar yoki hamroh taklif qilish','Мой профиль':'Mening profilim','Данные и роли':'Ma’lumotlar va rollar','Продвижение маршрутов и преимущества':'Yo‘nalishni targ‘ib qilish va imtiyozlar','Найдём вашу поездку':'Safaringizni topamiz','Укажите маршрут и выберите подходящий вариант.':'Yo‘nalishni kiriting va mos variantni tanlang.','Откуда':'Qayerdan','Куда':'Qayerga','Дата поездки':'Safar sanasi','Найти маршруты':'Yo‘nalishlarni topish','Все':'Barchasi','Водители':'Haydovchilar','Пассажиры':'Yo‘lovchilar','Создать объявление':'E’lon yaratish','MANZIL VIP':'MANZIL VIP','Сохранить профиль':'Profilni saqlash','Ваше имя':'Ismingiz','Сохранить':'Saqlash','Поездки по всему Узбекистану':'O‘zbekiston bo‘ylab safarlar'
+function selectRole(role){
+selectedRole=role;
+$('rolePassenger').classList.toggle('selected',role==='passenger');
+$('roleDriver').classList.toggle('selected',role==='driver');
+$('driverFields').classList.toggle('hidden',role!=='driver');
+}
+function previewPhoto(e){
+const f=e.target.files?.[0];if(!f)return;
+if(!f.type.startsWith('image/'))return notify('Выберите изображение.');
+if(f.size>5*1024*1024)return notify('Размер фотографии не должен превышать 5 МБ.');
+photoData='';
+const reader=new FileReader();
+reader.onload=()=>{
+photoData=String(reader.result||'');
+$('photoPreview').replaceChildren();
+const img=document.createElement('img');img.src=photoData;$('photoPreview').append(img);
 };
-function setLanguage(lang){currentLang=lang==='uz'?'uz':'ru';document.documentElement.lang=currentLang;try{localStorage.setItem('manzil24_language',currentLang)}catch(e){}$('langRu').classList.toggle('active',currentLang==='ru');$('langUz').classList.toggle('active',currentLang==='uz');
-const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=nodes.nextNode()){const raw=node.nodeValue;const trimmed=raw.trim();if(!trimmed)continue;if(currentLang==='uz'&&translations[trimmed])node.nodeValue=raw.replace(trimmed,translations[trimmed]);else if(currentLang==='ru'){const reverse=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));if(reverse[trimmed])node.nodeValue=raw.replace(trimmed,reverse[trimmed]);}}
-const placeholders=currentLang==='uz'?{'90 123 45 67':'90 123 45 67','Введите ваше имя':'Ismingizni kiriting','Chevrolet Cobalt':'Chevrolet Cobalt','01 A 123 BC':'01 A 123 BC'}:{};document.querySelectorAll('input,textarea').forEach(el=>{if(placeholders[el.placeholder])el.placeholder=placeholders[el.placeholder]});$('phoneTitle').textContent=currentLang==='uz'?'Telefon raqamingizni kiriting':'Введите номер телефона';$('phoneLabel').textContent=currentLang==='uz'?'Telefon raqami':'Номер телефона';$('phoneContinue').childNodes[0].textContent=currentLang==='uz'?'Davom etish ':'Продолжить ';$('welcomeBrand').innerHTML=currentLang==='uz'?'Xush kelibsiz<br><span>MANZIL 24/7</span>':'Добро пожаловать<br><span>MANZIL 24/7</span>';$('welcomeSubtitle').textContent=currentLang==='uz'?'Sayohatingiz shu yerdan boshlanadi':'Ваш путь начинается отсюда';$('homeSubtitle').textContent=$('welcomeSubtitle').textContent;}
-function toggleLang(){setLanguage(currentLang==='ru'?'uz':'ru')}
-// Startup: intentionally do not bypass registration until a server-side profile lookup exists.
-document.addEventListener('DOMContentLoaded',()=>{createSnow();let savedLang='ru';try{savedLang=localStorage.getItem('manzil24_language')||'ru'}catch(e){}setLanguage(savedLang);const u=tg?.initDataUnsafe?.user;if(u){const n=[u.first_name,u.last_name].filter(Boolean).join(' ');$('regName').value=n;$('phoneInput').value='';} });
-</script></body></html>
+reader.readAsDataURL(f);
+}
+async function finishRegistration(){
+const name=$('regName').value.trim(),phone=$('regPhone').value.trim();
+const car=$('regCar').value.trim(),number=$('regCarNumber').value.trim();
+if(name.length<2)return notify('Введите имя и фамилию.');
+if(phone.replace(/\D/g,'').length<9)return notify('Проверьте номер телефона.');
+if(selectedRole==='driver'&&(!car||!number))return notify('Укажите автомобиль и государственный номер.');
+
+const b=$('finishRegBtn');b.disabled=true;b.textContent='Сохраняем профиль…';
+try{
+const initData=getInitData();
+const p=await callFunction('sync-profile',{
+initData,full_name:name,phone,photo_data:photoData||undefined,role:selectedRole
+});
+if(p.success===false)throw new Error(p.error||'Не удалось сохранить профиль.');
+
+profile={name,phone,role:selectedRole,photo:photoData,car,number};
+driverRegistrationComplete=selectedRole!=='driver';
+
+if(selectedRole==='driver'){
+b.textContent='Сохраняем данные водителя…';
+try{
+const d=await callFunction('register-driver',{
+initData,full_name:name,phone,car_model:car,car_number:number,photo_data:photoData||undefined
+});
+if(d.success===false)throw new Error(d.error||'Не удалось зарегистрировать водителя.');
+driverRegistrationComplete=true;
+}catch(driverError){
+driverRegistrationComplete=false;
+}
+}
+try{
+localStorage.setItem(profileKey,JSON.stringify({
+name,phone,role:selectedRole,registered:true,driverRegistrationComplete
+}));
+}catch(e){}
+enterHome();
+if(selectedRole==='driver'&&!driverRegistrationComplete){
+notify('Профиль сохранён, но регистрация водителя не завершена. Проверьте данные автомобиля или обратитесь к администратору.');
+}else{
+notify('Регистрация успешно завершена!');
+}
+}catch(e){
+notify('Ошибка сохранения профиля: '+e.message);
+}finally{
+b.disabled=false;b.textContent='Завершить регистрацию →';
+}
+}
+function enterHome(){
+const name=profile.name||$('regName').value.trim()||'путешественник';
+$('welcomeTitle').textContent=currentLang==='uz'?'Xush kelibsiz, '+name.split(' ')[0]+'!':'Добро пожаловать, '+name.split(' ')[0]+'!';
+$('profileDisplayName').textContent=name;
+$('profileRoleText').textContent=profile.role==='driver'?'Водитель MANZIL':'Пассажир MANZIL';
+$('profileName').value=name;
+$('profilePhone').value=profile.phone||currentPhone;
+if(profile.photo){
+const img=document.createElement('img');img.src=profile.photo;$('profileAvatar').replaceChildren(img);
+}else $('profileAvatar').textContent='👤';
+$('profilePassengerRole').classList.toggle('selected',profile.role==='passenger');
+$('profileDriverRole').classList.toggle('selected',profile.role==='driver');
+showScreen('homeScreen');
+}
+function openPage(page){
+const map={home:'homeScreen',search:'searchScreen',ads:'adsScreen',publish:'publishScreen',profile:'profileScreen',vip:'vipScreen'};
+if(!map[page])return;
+showScreen(map[page]);
+if(page==='profile'){
+$('profileName').value=profile.name||$('profileName').value;
+$('profilePhone').value=profile.phone||$('profilePhone').value;
+applyTheme();
+$('snowToggle').textContent='❄️ Снег: '+(snowOn?'включён':'выключен');
+}
+}
+function getDriver(t){
+const d=t.drivers||t.driver||{};
+return Array.isArray(d)?d[0]||{}:d;
+}
+function fmtDate(v){
+if(!v)return'Время не указано';
+const d=new Date(v);
+return isNaN(d)?'Время не указано':d.toLocaleString('ru-RU',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'});
+}
+function renderTrips(trips){
+const c=$('results');c.replaceChildren();
+if(!trips.length){c.innerHTML='<div class="empty">По этому маршруту пока нет поездок.</div>';return}
+trips.forEach(t=>{
+const d=getDriver(t),card=document.createElement('div');card.className='trip';
+const top=document.createElement('div');top.className='triptop';
+const badge=document.createElement('span');badge.className='pill';badge.textContent='Свободно мест: '+(t.available_seats??'—');
+const price=document.createElement('div');price.className='price';price.textContent=Number(t.price||0).toLocaleString('ru-RU');
+const sm=document.createElement('small');sm.textContent='сум за место';price.append(sm);top.append(badge,price);
+const route=document.createElement('div');route.className='route';
+route.innerHTML='<div class="city"><small>ОТПРАВЛЕНИЕ</small></div><div class="route-mid">··· 🚘 ···</div><div class="city"><small>ПРИБЫТИЕ</small></div>';
+route.children[0].append(document.createTextNode(t.departure_city||'—'));
+route.children[2].append(document.createTextNode(t.destination_city||'—'));
+const meta=document.createElement('div');meta.className='tripmeta';meta.textContent='◷ '+fmtDate(t.departure_time);
+const driver=document.createElement('div');driver.className='driverline';
+const pic=document.createElement('div');pic.className='driverpic';
+if(d.photo_url){const im=document.createElement('img');im.src=d.photo_url;im.onerror=()=>pic.textContent='👤';pic.append(im)}else pic.textContent='👤';
+const info=document.createElement('div');info.className='driverinfo';
+const b=document.createElement('b');b.textContent=d.full_name||'Водитель MANZIL';
+const line=document.createElement('div');line.textContent=(d.car_model||d.car_name||'Автомобиль не указан')+' · '+(d.car_number||'номер не указан');
+info.append(b,line);driver.append(pic,info);
+const book=document.createElement('button');book.className='primary';book.textContent='Забронировать';book.onclick=()=>bookingPrompt(t);
+card.append(top,route,meta,driver,book);c.append(card);
+});
+}
+async function searchTrips(){
+const from=$('from').value.trim(),to=$('to').value.trim(),date=$('searchDate').value;
+if(!from||!to)return notify('Укажите города отправления и назначения.');
+const b=$('searchBtn');b.disabled=true;$('results').innerHTML='<div class="empty">Ищем поездки…</div>';
+try{
+const r=await callFunction('search-trips',{from,to});
+let list=Array.isArray(r)?r:r.trips||r.data||r.results||[];
+if(date)list=list.filter(t=>t.departure_time?.slice(0,10)===date);
+renderTrips(list);
+}catch(e){$('results').textContent='Ошибка поиска: '+e.message}
+finally{b.disabled=false}
+}
+async function bookingPrompt(t){
+const name=prompt('Ваше имя',profile.name||'');if(name===null)return;
+const phone=prompt('Ваш телефон',profile.phone||currentPhone||'');if(phone===null)return;
+const seats=Number(prompt('Количество мест (доступно '+t.available_seats+')','1'));
+if(!name.trim()||!phone.trim()||!Number.isInteger(seats)||seats<1||seats>Number(t.available_seats))return notify('Проверьте данные бронирования.');
+try{
+const r=await callFunction('create-booking',{initData:getInitData(),trip_id:t.id,passenger_name:name.trim(),passenger_phone:phone.trim(),seats});
+if(r.success===false)throw new Error(r.error||'Ошибка бронирования');
+notify('Заявка отправлена водителю.');searchTrips();
+}catch(e){notify('Ошибка бронирования: '+e.message)}
+}
+async function subscribeRoute(){
+const from=$('from').value.trim(),to=$('to').value.trim();
+if(!from||!to)return notify('Укажите города маршрута.');
+try{
+const r=await callFunction('subscribe-route',{initData:getInitData(),departure_city:from,destination_city:to});
+if(r.success===false)throw new Error(r.error||'Ошибка подписки');
+notify(r.message||'Подписка создана.');
+}catch(e){notify('Ошибка подписки: '+e.message)}
+}
+function setPublishType(type){
+publishType=type;
+$('publishDriverChoice').classList.toggle('selected',type==='driver');
+$('publishPassengerChoice').classList.toggle('selected',type==='passenger');
+$('driverPublishFields').classList.toggle('hidden',type!=='driver');
+$('passengerPublishFields').classList.toggle('hidden',type!=='passenger');
+}
+async function publishTrip(){
+const departure=$('departure').value.trim(),destination=$('destination').value.trim();
+const time=$('departureTime').value,price=Number($('price').value);
+const seats=Number($('seats').value),description=$('description').value.trim();
+if(!departure||!destination||!time||!price)return notify('Заполните обязательные поля.');
+const dt=new Date(time);
+if(departure.toLowerCase()===destination.toLowerCase()||isNaN(dt)||dt<=new Date()||price<=0)return notify('Проверьте города, время и цену.');
+const b=$('publishBtn');b.disabled=true;
+try{
+const r=await callFunction('create-trip',{
+initData:getInitData(),departure_city:departure,destination_city:destination,
+departure_time:dt.toISOString(),price,available_seats:seats,description
+});
+if(r.success===false)throw new Error(r.error||'Публикация не выполнена');
+notify('Маршрут успешно опубликован!');
+['departure','destination','departureTime','price','description'].forEach(id=>$(id).value='');
+}catch(e){notify('Ошибка публикации: '+e.message)}
+finally{b.disabled=false}
+}
+async function saveProfile(){
+const name=$('profileName').value.trim(),phone=$('profilePhone').value.trim();
+if(name.length<2||phone.length<5)return notify('Введите имя и телефон.');
+try{
+const r=await callFunction('sync-profile',{initData:getInitData(),full_name:name,phone});
+if(r.success===false)throw new Error(r.error||'Не удалось сохранить');
+profile.name=name;profile.phone=phone;
+$('profileDisplayName').textContent=name;
+try{localStorage.setItem(profileKey,JSON.stringify({...JSON.parse(localStorage.getItem(profileKey)||'{}'),name,phone}))}catch(e){}
+notify('Профиль сохранён.');
+}catch(e){notify('Ошибка: '+e.message)}
+}
+function addRole(role){
+if(role==='passenger'){notify('Роль пассажира доступна.');return}
+notify('Для добавления роли водителя необходимо отдельно зарегистрировать автомобиль. Эта операция пока не подключена.');
+}
+function setAdFilter(filter,btn){
+adFilter=filter;
+document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));
+$('adsResults').innerHTML='<div class="empty">Для показа объявлений требуется подключить серверную выдачу. Объявления пассажиров требуют отдельной серверной реализации.</div>';
+}
+const translations={
+'Добро пожаловать':'Xush kelibsiz','Ваш путь начинается отсюда':'Sayohatingiz shu yerdan boshlanadi',
+'Введите номер телефона':'Telefon raqamingizni kiriting','Номер телефона':'Telefon raqami',
+'Продолжить →':'Davom etish →','Назад':'Orqaga','Создайте свой профиль':'Profilingizni yarating',
+'Выберите роль и заполните данные. Позже можно добавить вторую роль.':'Rolni tanlang va ma’lumotlarni to‘ldiring. Keyinroq ikkinchi rolni qo‘shishingiz mumkin.',
+'Кем вы будете пользоваться MANZIL?':'MANZIL’dan kim sifatida foydalanasiz?',
+'Выберите основную роль.':'Asosiy rolni tanlang.','Я пассажир':'Men yo‘lovchiman','Я водитель':'Men haydovchiman',
+'Добавить фотографию':'Rasm qo‘shish','Имя и фамилия':'Ism va familiya',
+'Введите ваше имя':'Ismingizni kiriting','Фотография профиля':'Profil rasmi',
+'Марка и модель автомобиля':'Avtomobil markasi va modeli',
+'Государственный номер автомобиля':'Avtomobil davlat raqami',
+'Завершить регистрацию →':'Ro‘yxatdan o‘tishni yakunlash →',
+'Что будем делать?':'Bugun nima qilamiz?','Найти поездку':'Safar topish',
+'Все объявления':'Barcha e’lonlar','Создать объявление':'E’lon yaratish',
+'Мой профиль':'Mening profilim','Главная':'Bosh sahifa','Поиск':'Qidirish',
+'Объявления':'E’lonlar','Профиль':'Profil','Сохранить профиль':'Profilni saqlash',
+'Оформление приложения':'Ilova ko‘rinishi','Светлая':'Yorug‘','Тёмная':'Qorong‘i'
+};
+const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
+function setLanguage(lang){
+currentLang=lang==='uz'?'uz':'ru';
+document.documentElement.lang=currentLang;
+try{localStorage.setItem('manzil24_language',currentLang)}catch(e){}
+$('langRu').classList.toggle('active',currentLang==='ru');
+$('langUz').classList.toggle('active',currentLang==='uz');
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let node;
+while(node=walker.nextNode()){
+const raw=node.nodeValue,trimmed=raw.trim();if(!trimmed)continue;
+if(currentLang==='uz'&&translations[trimmed])node.nodeValue=raw.replace(trimmed,translations[trimmed]);
+else if(currentLang==='ru'&&reverseTranslations[trimmed])node.nodeValue=raw.replace(trimmed,reverseTranslations[trimmed]);
+}
+$('welcomeGreeting').textContent=currentLang==='uz'?'Xush kelibsiz':'Добро пожаловать';
+$('welcomeBrand').innerHTML='<span>MANZIL 24/7</span>';
+$('welcomeSubtitle').textContent=currentLang==='uz'?'Sayohatingiz shu yerdan boshlanadi':'Ваш путь начинается отсюда';
+$('homeSubtitle').textContent=$('welcomeSubtitle').textContent;
+$('phoneTitle').textContent=currentLang==='uz'?'Telefon raqamingizni kiriting':'Введите номер телефона';
+$('phoneLabel').textContent=currentLang==='uz'?'Telefon raqami':'Номер телефона';
+$('phoneContinue').textContent=currentLang==='uz'?'Davom etish →':'Продолжить →';
+}
+function startup(){
+readSettings();
+applyTheme();
+createSnow();
+let lang='ru';
+try{lang=localStorage.getItem('manzil24_language')||'ru'}catch(e){}
+setLanguage(lang);
+const u=tg?.initDataUnsafe?.user;
+if(u){
+const n=[u.first_name,u.last_name].filter(Boolean).join(' ');
+if(n)$('regName').value=n;
+}
+}
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#eef5fd');tg.setBackgroundColor('#eef5fd')}catch(e){}}
+document.addEventListener('DOMContentLoaded',startup);
+</script>
+</body>
+</html>
