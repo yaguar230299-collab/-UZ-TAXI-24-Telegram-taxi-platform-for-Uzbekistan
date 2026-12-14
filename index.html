@@ -4,62 +4,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#f4f8fc">
 <title>MANZIL 24/7</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#080808;--panel:#151515;--gold:#d7ad55;
---gold2:#f2d58b;--white:#f7f5ef;--muted:#aaa69b;
---line:#393329;--green:#4dbb83;--red:#e16d6d
+--bg:#f4f8fc;
+--white:#ffffff;
+--blue:#2878e8;
+--blue-dark:#155bc1;
+--blue-light:#eaf3ff;
+--ice:#f0f7ff;
+--text:#172b45;
+--muted:#718198;
+--line:#e1eaf4;
+--green:#159b70;
+--red:#dc5555;
+--shadow:0 7px 24px rgba(35,75,120,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Arial,sans-serif
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{padding:25px 20px;background:linear-gradient(145deg,#17140e,#080808 75%);border-bottom:1px solid #493a20}
+header{
+padding:23px 20px 20px;
+background:linear-gradient(145deg,#fff,#edf5ff);
+border-bottom:1px solid var(--line)
+}
 .header-top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:Montserrat;font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-.lang{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:9px;padding:8px 11px;font-size:12px}
-.subtitle{color:var(--muted);font-size:12px;margin:12px 0 0}
-.hero{margin-top:17px;padding:18px;border:1px solid #5b4724;border-radius:15px;background:linear-gradient(120deg,#282015,#11100d)}
-.hero strong{display:block;color:var(--gold2);font-size:15px}
-.hero p{color:#c3bba9;font-size:12px;margin-bottom:0}
+.logo{font-family:Montserrat;font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--text)}
+.logo span{color:var(--blue)}
+.lang{
+background:#fff;border:1px solid #cfe0f5;color:var(--blue-dark);
+border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800
+}
+.subtitle{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;margin:13px 0 0}
+.hero{
+margin-top:17px;padding:19px;border:1px solid #dceafa;
+border-radius:17px;background:linear-gradient(120deg,#fff,#eaf4ff)
+}
+.hero strong{display:block;color:var(--text);font-family:Montserrat;font-size:19px;font-weight:800;line-height:1.35}
+.hero p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:0}
 main{max-width:650px;padding:17px;margin:auto}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
-.nav button{padding:13px 7px;background:#171717;color:#bcb6a8;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px}
-.nav button.active{background:linear-gradient(120deg,#d9b45e,#a77b2e);color:#15110a}
-.card{background:var(--panel);padding:18px;border-radius:15px;margin-bottom:15px;border:1px solid #302b22;box-shadow:0 8px 25px #0005}
-h2{font-family:Montserrat;font-size:17px;margin:0 0 15px}
-h3{font-size:14px;color:var(--gold2)}
-label{display:block;color:var(--gold2);font-size:12px;margin:13px 0 7px;font-weight:600}
-input,select,textarea{width:100%;padding:13px;border:1px solid #403b31;border-radius:10px;background:#101010;color:white;font-size:14px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.nav button{
+padding:14px 7px;background:#fff;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:13px
+}
+.nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{
+background:var(--white);padding:18px;border-radius:17px;
+margin-bottom:15px;border:1px solid var(--line);box-shadow:var(--shadow)
+}
+h2{font-family:Montserrat;font-size:17px;margin:0 0 15px;font-weight:800}
+h3{font-size:14px;color:var(--blue-dark)}
+label{display:block;color:#526985;font-size:12px;margin:13px 0 7px;font-weight:700}
+input,select,textarea{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:11px;background:#f9fbfe;color:var(--text);
+font-size:14px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
 textarea{min-height:75px;resize:vertical}
-.primary{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;color:#15110a;background:linear-gradient(120deg,#f0d28a,#bd9140);font-weight:800}
-.secondary{width:100%;padding:12px;border-radius:10px;color:var(--gold2);background:#211d15;border:1px solid #66502a;font-weight:700}
-.danger{background:#351919;color:#ffaaaa;border:1px solid #713333}
+.primary{
+width:100%;margin-top:15px;padding:14px;border:0;border-radius:11px;
+color:#fff;background:linear-gradient(120deg,#3689f3,#216bd0);font-weight:800
+}
+.secondary{
+width:100%;padding:12px;border-radius:11px;color:var(--blue-dark);
+background:var(--blue-light);border:1px solid #d4e5fa;font-weight:700
+}
+.danger{background:#fff0f0;color:#bd4141;border:1px solid #f0cccc}
 button:disabled{opacity:.5;cursor:wait}
 .note{color:var(--muted);font-size:11px;line-height:1.6}
 .hidden{display:none!important}
-.trip{background:#171717;border:1px solid #514126;border-radius:13px;padding:15px;margin-bottom:12px}
-.trip-route{color:var(--gold2);font-weight:800;font-size:15px}
-.trip-info{color:#c0b9aa;font-size:12px;line-height:1.8;margin-top:9px}
-.price{font-size:19px;font-weight:800;color:var(--gold2);margin-top:9px}
-.status{font-size:12px;color:var(--green);margin-top:8px}
 .section-title{margin:20px 0 12px;font-weight:800;font-size:15px}
 .empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:13px;line-height:1.6}
-.vip{background:linear-gradient(135deg,#2c2416,#12100c);border:1px solid #82652e}
-.vip h2{color:var(--gold2)}
-.admin-item{background:#202020;border:1px solid #514126;border-radius:10px;padding:13px;margin:9px 0;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+
+/* ROUTE FIRST TRIP CARD */
+.trip{
+background:#fff;border:1px solid var(--line);border-radius:18px;
+padding:16px;margin-bottom:14px;box-shadow:var(--shadow)
+}
+.trip-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.trip-badge{
+display:inline-flex;align-items:center;background:#eaf8f2;color:#13805d;
+padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800
+}
+.trip-price{text-align:right;color:var(--blue);font-size:20px;font-weight:900;white-space:nowrap}
+.trip-price small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.route-line{display:flex;align-items:center;gap:10px;margin:18px 0 12px}
+.route-city{min-width:0}
+.route-city small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.7px;margin-bottom:5px}
+.route-city strong{font-size:15px}
+.route-middle{flex:1;display:flex;align-items:center;gap:5px;color:var(--blue)}
+.route-middle .line{height:1px;background:#b9d6f5;flex:1}
+.trip-date{color:var(--muted);font-size:11px;margin-bottom:14px}
+.trip-driver{
+display:flex;align-items:center;gap:12px;
+padding:13px 0;border-top:1px solid var(--line)
+}
+.driver-avatar{
+width:62px;height:62px;flex-shrink:0;border-radius:50%;
+object-fit:cover;background:#eaf3ff;border:2px solid #e0edfc
+}
+.driver-avatar-fallback{
+width:62px;height:62px;flex-shrink:0;border-radius:50%;
+background:#eaf3ff;color:var(--blue);display:flex;
+align-items:center;justify-content:center;font-size:26px;
+border:2px solid #e0edfc
+}
+.driver-details{min-width:0;flex:1}
+.driver-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:5px}
+.driver-car{font-size:12px;color:var(--muted);margin-bottom:4px}
+.driver-number{font-size:12px;font-weight:800;color:var(--blue)}
+.trip-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.trip-action{
+min-height:48px;display:flex;align-items:center;justify-content:center;
+gap:8px;border-radius:11px;text-decoration:none;font-size:12px;font-weight:800;
+border:0;padding:10px 7px
+}
+.call-action{background:var(--blue);color:#fff}
+.message-action{background:var(--blue-light);color:var(--blue-dark);border:1px solid #d6e7fa}
+.contact-missing{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+.book-trip{
+width:100%;margin-top:11px;padding:14px;border:0;border-radius:11px;
+background:#155bc1;color:#fff;font-weight:800;font-size:13px
+}
+.trip-description{
+font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px;
+padding-top:9px;border-top:1px solid var(--line)
+}
+.vip{background:linear-gradient(135deg,#edf5ff,#fff);border:1px solid #d7e8fb}
+.vip h2{color:var(--blue-dark)}
+.admin-item{
+background:#f7faff;border:1px solid var(--line);border-radius:11px;
+padding:13px;margin:9px 0;font-size:12px;line-height:1.8;overflow-wrap:anywhere
+}
 .admin-item button{margin-top:8px}
-.admin-link{color:var(--gold2);display:inline-block;margin:7px 0}
-footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1px solid #29251e}
-.toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:550px;margin:auto;background:#252016;border:1px solid var(--gold);padding:14px;border-radius:12px;font-size:13px;z-index:100;display:none}
+.admin-link{color:var(--blue-dark);display:inline-block;margin:7px 0}
+footer{text-align:center;color:#8997a9;font-size:11px;padding:22px;border-top:1px solid var(--line)}
+.toast{
+position:fixed;bottom:20px;left:16px;right:16px;max-width:550px;
+margin:auto;background:#fff;border:1px solid #c9ddf5;padding:14px;
+border-radius:12px;font-size:13px;z-index:100;display:none;
+box-shadow:0 8px 30px #234b781c;color:var(--text)
+}
 </style>
 </head>
 
@@ -70,17 +166,17 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <div class="logo">MANZIL <span>24/7</span></div>
 <button class="lang" onclick="toggleLang()">UZ / RU</button>
 </div>
-<p class="subtitle" id="subtitle">ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ</p>
+<p class="subtitle" id="subtitle">ПОЕЗДКИ ПО ВСЕМУ УЗБЕКИСТАНУ</p>
 <div class="hero">
-<strong>ВАШ ПУТЬ — НАША ЗАБОТА</strong>
-<p id="heroText">Находите поездки. Публикуйте маршруты. Путешествуйте удобно.</p>
+<strong id="heroTitle">Куда направимся сегодня?</strong>
+<p id="heroText">Находите удобные поездки и открывайте новые маршруты.</p>
 </div>
 </header>
 
 <main>
 
 <div class="nav">
-<button id="navSearch" class="active" onclick="showPage('search')">Найти поездку</button>
+<button id="navSearch" class="active" onclick="showPage('search')">Я пассажир</button>
 <button id="navDriver" onclick="showPage('driver')">Я водитель</button>
 </div>
 
@@ -90,48 +186,38 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <h2>👤 Профиль пассажира</h2>
 <label>Ваше имя</label>
 <input id="profileName" placeholder="Введите имя">
-
 <label>Телефон</label>
 <input id="profilePhone" type="tel" placeholder="+998 90 123 45 67">
-
 <button class="secondary" id="profileButton" onclick="saveProfile()">Сохранить профиль</button>
 <p class="note">Профиль привязывается к вашему Telegram ID.</p>
 </div>
 
 <div class="card">
-<h2 id="searchTitle">Поиск поездки</h2>
-
-<label id="fromLabel">Откуда</label>
+<h2 id="searchTitle">Найдём вашу поездку</h2>
+<label id="fromLabel">Город отправления</label>
 <input id="from" placeholder="Например, Коканд">
-
-<label id="toLabel">Куда</label>
+<label id="toLabel">Город прибытия</label>
 <input id="to" placeholder="Например, Ташкент">
-
-<label>Дата отправления</label>
+<label>Дата поездки</label>
 <input id="searchDate" type="date">
-
-<button class="primary" id="searchButton" onclick="searchTrips()">Найти поездку</button>
+<button class="primary" id="searchButton" onclick="searchTrips()">Найти маршруты</button>
 <button class="secondary" style="margin-top:10px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
 <p class="note">Получайте уведомления о новых поездках по выбранному маршруту.</p>
 </div>
 
 <div class="section-title" id="availableTitle">Доступные поездки</div>
-
 <div id="results">
-<div class="card empty">Укажите маршрут и нажмите «Найти поездку».</div>
+<div class="card empty">Укажите маршрут и нажмите «Найти маршруты».</div>
 </div>
 
 <div id="bookingCard" class="card hidden">
 <h2>🚘 Бронирование поездки</h2>
 <p id="bookingRoute" class="trip-route"></p>
 <p id="bookingInfo" class="note"></p>
-
 <label>Ваше имя</label>
 <input id="passengerName" placeholder="Введите имя">
-
 <label>Ваш телефон</label>
 <input id="passengerPhone" type="tel" placeholder="+998 90 123 45 67">
-
 <label>Количество мест</label>
 <select id="bookingSeats">
 <option value="1">1 место</option>
@@ -141,50 +227,37 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <option value="5">5 мест</option>
 <option value="6">6 мест</option>
 </select>
-
 <button class="primary" id="bookingButton" onclick="submitBooking()">Отправить заявку</button>
 <button class="secondary" style="margin-top:10px" onclick="closeBooking()">Отмена</button>
 <p class="note">Заявка ожидает подтверждения водителем.</p>
 </div>
-
 </section>
 
 <section id="driverPage" class="hidden">
-
 <div class="card">
-<h2 id="registerTitle">Регистрация водителя</h2>
-
+<h2 id="registerTitle">Стать водителем MANZIL</h2>
 <label>Ваше имя</label>
 <input id="name" placeholder="Введите имя">
-
 <label>Номер телефона</label>
 <input id="phone" type="tel" placeholder="+998 90 123 45 67">
-
 <label>Марка автомобиля</label>
 <input id="car" placeholder="Chevrolet Cobalt">
-
 <label>Государственный номер машины</label>
 <input id="carNumber" placeholder="01 A 123 BC">
-
 <button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
 <p class="note">Регистрация бесплатная. Комиссия с поездок не взимается.</p>
 </div>
 
 <div class="card">
-<h2>Опубликовать поездку</h2>
-
+<h2>Опубликовать маршрут</h2>
 <label>Город отправления</label>
 <input id="departure" placeholder="Коканд">
-
 <label>Город назначения</label>
 <input id="destination" placeholder="Ташкент">
-
 <label>Дата и время отправления</label>
 <input id="departureTime" type="datetime-local">
-
 <label>Цена за пассажира (сум)</label>
 <input id="price" type="number" min="1" placeholder="100000">
-
 <label>Свободные места</label>
 <select id="seats">
 <option value="1">1 место</option>
@@ -194,10 +267,8 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <option value="5">5 мест</option>
 <option value="6">6 мест</option>
 </select>
-
 <label>Дополнительная информация</label>
 <textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
-
 <button class="primary" id="publishButton" onclick="publishTrip()">Опубликовать маршрут</button>
 <p class="note">Публикация обычных маршрутов бесплатная.</p>
 </div>
@@ -206,73 +277,44 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <h2>⭐ MANZIL VIP</h2>
 <p class="note">VIP-подписка и платное продвижение маршрутов. Условия и стоимость устанавливает администратор.</p>
 </div>
-
 </section>
 
-<!-- ADMIN PANEL -->
 <section id="adminPage" class="hidden">
-
 <div class="card vip">
 <h2>👑 MANZIL 24/7 — ADMIN</h2>
 <p class="note">Защищённая административная панель.</p>
 <button class="secondary" onclick="loadAdmin()">Обновить данные</button>
 </div>
-
 <div class="card">
 <h2>Платежи</h2>
 <div id="adminPayments" class="empty">Нажмите «Обновить данные».</div>
 </div>
-
 <div class="card">
 <h2>Настройки тарифов</h2>
-
 <label>Цена VIP (сум)</label>
 <input id="adminVipPrice" type="number" min="1">
-
 <label>Продолжительность VIP (дней)</label>
 <input id="adminVipDays" type="number" min="1" max="365">
-
 <button class="secondary" onclick="saveAdminSetting('vip_price')">Сохранить цену VIP</button>
 <button class="secondary" style="margin-top:9px" onclick="saveAdminSetting('vip_duration')">Сохранить срок VIP</button>
-
-<hr style="border-color:#393329;margin:20px 0">
-
+<hr style="border-color:#e1eaf4;margin:20px 0">
 <label>Цена продвижения (сум)</label>
 <input id="adminPromoPrice" type="number" min="1">
-
 <label>Продолжительность продвижения (дней)</label>
 <input id="adminPromoDays" type="number" min="1" max="365">
-
 <button class="secondary" onclick="saveAdminSetting('promotion_price')">Сохранить цену продвижения</button>
 <button class="secondary" style="margin-top:9px" onclick="saveAdminSetting('promotion_duration')">Сохранить срок продвижения</button>
-
-<hr style="border-color:#393329;margin:20px 0">
-
+<hr style="border-color:#e1eaf4;margin:20px 0">
 <h3>Реквизиты оплаты</h3>
 <label>Номер карты / реквизиты</label>
 <input id="adminCardNumber" placeholder="Номер карты">
-
 <label>Имя получателя</label>
 <input id="adminCardHolder" placeholder="Имя владельца">
-
 <button class="secondary" onclick="saveAdminSetting('payment_details')">Сохранить реквизиты</button>
 </div>
-
-<div class="card">
-<h2>Пассажиры</h2>
-<div id="adminProfiles" class="empty">Нет загруженных данных.</div>
-</div>
-
-<div class="card">
-<h2>Водители</h2>
-<div id="adminDrivers" class="empty">Нет загруженных данных.</div>
-</div>
-
-<div class="card">
-<h2>Маршруты</h2>
-<div id="adminTrips" class="empty">Нет загруженных данных.</div>
-</div>
-
+<div class="card"><h2>Пассажиры</h2><div id="adminProfiles" class="empty">Нет загруженных данных.</div></div>
+<div class="card"><h2>Водители</h2><div id="adminDrivers" class="empty">Нет загруженных данных.</div></div>
+<div class="card"><h2>Маршруты</h2><div id="adminTrips" class="empty">Нет загруженных данных.</div></div>
 </section>
 
 </main>
@@ -292,8 +334,8 @@ if (tg) {
   tg.ready();
   tg.expand();
   try {
-    tg.setHeaderColor("#080808");
-    tg.setBackgroundColor("#080808");
+    tg.setHeaderColor("#f4f8fc");
+    tg.setBackgroundColor("#f4f8fc");
   } catch(e) {}
 }
 
@@ -307,90 +349,64 @@ function notify(message) {
   box.textContent = message;
   box.style.display = "block";
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => {
-    box.style.display = "none";
-  }, 4000);
+  window.toastTimer = setTimeout(() => box.style.display = "none", 4000);
 }
 
 function getInitData() {
-  if (!tg?.initData) {
-    throw new Error("Откройте приложение через Telegram.");
-  }
+  if (!tg?.initData) throw new Error("Откройте приложение через Telegram.");
   return tg.initData;
 }
 
 async function callFunction(name, body) {
-  const response = await fetch(
-    SUPABASE_URL + "/functions/v1/" + name,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY
-      },
-      body: JSON.stringify(body)
-    }
-  );
+  const response = await fetch(SUPABASE_URL + "/functions/v1/" + name, {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_ANON_KEY,
+      "Authorization":"Bearer " + SUPABASE_ANON_KEY
+    },
+    body:JSON.stringify(body)
+  });
 
   const text = await response.text();
   let result = {};
-
-  try {
-    result = text ? JSON.parse(text) : {};
-  } catch {
-    result = {error:text};
-  }
+  try { result = text ? JSON.parse(text) : {}; }
+  catch { result = {error:text}; }
 
   if (!response.ok) {
     throw new Error(result.error || result.message || "Ошибка сервера: " + response.status);
   }
-
   return result;
 }
 
 /* NAVIGATION */
 function showPage(page) {
-  $("searchPage").classList.toggle("hidden", page !== "search");
-  $("driverPage").classList.toggle("hidden", page !== "driver");
+  $("searchPage").classList.toggle("hidden",page !== "search");
+  $("driverPage").classList.toggle("hidden",page !== "driver");
   $("adminPage").classList.add("hidden");
-  $("navSearch").classList.toggle("active", page === "search");
-  $("navDriver").classList.toggle("active", page === "driver");
+  $("navSearch").classList.toggle("active",page === "search");
+  $("navDriver").classList.toggle("active",page === "driver");
 }
 
 /* PASSENGER PROFILE */
 async function saveProfile() {
   const name = $("profileName").value.trim();
   const phone = $("profilePhone").value.trim();
-
-  if (name.length < 2 || phone.length < 5) {
-    notify("Введите имя и телефон.");
-    return;
-  }
+  if (name.length < 2 || phone.length < 5) return notify("Введите имя и телефон.");
 
   const button = $("profileButton");
   button.disabled = true;
-
   try {
-    const result = await callFunction("sync-profile", {
-      initData: getInitData(),
-      full_name: name,
-      phone: phone
+    const result = await callFunction("sync-profile",{
+      initData:getInitData(),full_name:name,phone:phone
     });
-
-    if (!result.success) {
-      throw new Error(result.error || "Не удалось сохранить профиль.");
-    }
-
+    if (!result.success) throw new Error(result.error || "Не удалось сохранить профиль.");
     $("passengerName").value = name;
     $("passengerPhone").value = phone;
-
     notify("Профиль пассажира сохранён.");
   } catch(e) {
     notify("Ошибка профиля: " + e.message);
-  } finally {
-    button.disabled = false;
-  }
+  } finally { button.disabled = false; }
 }
 
 /* DRIVER REGISTRATION */
@@ -400,35 +416,25 @@ async function registerDriver() {
   const car = $("car").value.trim();
   const number = $("carNumber").value.trim();
 
-  if (!name || !phone || !car || !number) {
-    notify("Заполните все поля регистрации.");
-    return;
-  }
+  if (!name || !phone || !car || !number) return notify("Заполните все поля регистрации.");
 
   const button = $("registerButton");
   if (button.disabled) return;
-
   button.disabled = true;
 
   try {
-    const result = await callFunction("register-driver", {
-      initData: getInitData(),
-      full_name: name,
-      phone: phone,
-      car_model: car,
-      car_number: number
+    const result = await callFunction("register-driver",{
+      initData:getInitData(),
+      full_name:name,
+      phone:phone,
+      car_model:car,
+      car_number:number
     });
-
-    if (!result.success) {
-      throw new Error(result.error || "Регистрация не выполнена.");
-    }
-
+    if (!result.success) throw new Error(result.error || "Регистрация не выполнена.");
     notify("Регистрация водителя успешно сохранена!");
   } catch(e) {
     notify("Ошибка регистрации: " + e.message);
-  } finally {
-    button.disabled = false;
-  }
+  } finally { button.disabled = false; }
 }
 
 /* SEARCH */
@@ -437,41 +443,51 @@ async function searchTrips() {
   const to = $("to").value.trim();
   const date = $("searchDate").value;
 
-  if (!from || !to) {
-    notify("Укажите города отправления и назначения.");
-    return;
-  }
+  if (!from || !to) return notify("Укажите города отправления и назначения.");
 
   $("searchButton").disabled = true;
   $("results").textContent = "Ищем поездки...";
 
   try {
-    const result = await callFunction("search-trips", {
-      from: from,
-      to: to
-    });
-
-    let trips = Array.isArray(result)
-      ? result
-      : result.trips || result.data || result.results || [];
+    const result = await callFunction("search-trips",{from,to});
+    let trips = Array.isArray(result) ? result :
+      result.trips || result.data || result.results || [];
 
     if (!Array.isArray(trips)) trips = [];
 
     if (date) {
-      trips = trips.filter(t =>
-        t.departure_time &&
-        t.departure_time.slice(0,10) === date
-      );
+      trips = trips.filter(t => t.departure_time && t.departure_time.slice(0,10) === date);
     }
-
     renderTrips(trips);
   } catch(e) {
     $("results").textContent = "Ошибка поиска: " + e.message;
-  } finally {
-    $("searchButton").disabled = false;
-  }
+  } finally { $("searchButton").disabled = false; }
 }
 
+/* DRIVER CONTACT HELPERS */
+function getDriver(trip) {
+  const value = trip.drivers || trip.driver || {};
+  return Array.isArray(value) ? (value[0] || {}) : value;
+}
+
+function safePhotoUrl(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    return ["https:","http:"].includes(url.protocol) ? url.href : "";
+  } catch(e) { return ""; }
+}
+
+function formatTripDate(value) {
+  if (!value) return "Время не указано";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "Время не указано";
+  return date.toLocaleString("ru-RU",{
+    day:"2-digit",month:"long",hour:"2-digit",minute:"2-digit"
+  });
+}
+
+/* ROUTE FIRST CARD */
 function renderTrips(trips) {
   const container = $("results");
   container.replaceChildren();
@@ -485,38 +501,156 @@ function renderTrips(trips) {
   }
 
   trips.forEach(trip => {
+    const driver = getDriver(trip);
     const item = document.createElement("div");
     item.className = "trip";
 
-    const route = document.createElement("div");
-    route.className = "trip-route";
-    route.textContent = (trip.departure_city || "—") + " → " + (trip.destination_city || "—");
+    const top = document.createElement("div");
+    top.className = "trip-top";
 
-    const info = document.createElement("div");
-    info.className = "trip-info";
-
-    const date = trip.departure_time
-      ? new Date(trip.departure_time).toLocaleString()
-      : "Время не указано";
-
-    info.textContent = "🕒 " + date +
-      " · 🚘 " + (trip.drivers?.car_model || trip.drivers?.car_name || "Автомобиль не указан") +
-      " · 👤 " + (trip.drivers?.full_name || "Водитель");
+    const badge = document.createElement("span");
+    badge.className = "trip-badge";
+    badge.textContent = "Свободно мест: " + (trip.available_seats ?? "—");
 
     const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = Number(trip.price || 0).toLocaleString("ru-RU") + " сум";
+    price.className = "trip-price";
+    price.textContent = Number(trip.price || 0).toLocaleString("ru-RU");
+    const priceSmall = document.createElement("small");
+    priceSmall.textContent = "сум за место";
+    price.appendChild(priceSmall);
+    top.append(badge,price);
 
-    const seats = document.createElement("div");
-    seats.className = "status";
-    seats.textContent = "Свободных мест: " + (trip.available_seats ?? "—");
+    const route = document.createElement("div");
+    route.className = "route-line";
+
+    const from = document.createElement("div");
+    from.className = "route-city";
+    const fromSmall = document.createElement("small");
+    fromSmall.textContent = "ОТПРАВЛЕНИЕ";
+    const fromStrong = document.createElement("strong");
+    fromStrong.textContent = trip.departure_city || "—";
+    from.append(fromSmall,fromStrong);
+
+    const middle = document.createElement("div");
+    middle.className = "route-middle";
+    const line1 = document.createElement("span");
+    line1.className = "line";
+    const carIcon = document.createElement("span");
+    carIcon.textContent = "🚘";
+    const line2 = document.createElement("span");
+    line2.className = "line";
+    middle.append(line1,carIcon,line2);
+
+    const to = document.createElement("div");
+    to.className = "route-city";
+    const toSmall = document.createElement("small");
+    toSmall.textContent = "ПРИБЫТИЕ";
+    const toStrong = document.createElement("strong");
+    toStrong.textContent = trip.destination_city || "—";
+    to.append(toSmall,toStrong);
+
+    route.append(from,middle,to);
+
+    const date = document.createElement("div");
+    date.className = "trip-date";
+    date.textContent = "◷ " + formatTripDate(trip.departure_time);
+
+    const driverRow = document.createElement("div");
+    driverRow.className = "trip-driver";
+
+    const photoUrl = safePhotoUrl(driver.photo_url);
+    if (photoUrl) {
+      const avatar = document.createElement("img");
+      avatar.className = "driver-avatar";
+      avatar.src = photoUrl;
+      avatar.alt = "Фото водителя";
+      avatar.loading = "lazy";
+      avatar.onerror = function() {
+        const fallback = document.createElement("div");
+        fallback.className = "driver-avatar-fallback";
+        fallback.textContent = "👤";
+        this.replaceWith(fallback);
+      };
+      driverRow.appendChild(avatar);
+    } else {
+      const fallback = document.createElement("div");
+      fallback.className = "driver-avatar-fallback";
+      fallback.textContent = "👤";
+      driverRow.appendChild(fallback);
+    }
+
+    const details = document.createElement("div");
+    details.className = "driver-details";
+
+    const driverName = document.createElement("div");
+    driverName.className = "driver-name";
+    driverName.textContent = driver.full_name || "Водитель MANZIL";
+
+    const car = document.createElement("div");
+    car.className = "driver-car";
+    car.textContent = driver.car_model || driver.car_name || "Автомобиль не указан";
+
+    const number = document.createElement("div");
+    number.className = "driver-number";
+    number.textContent = driver.car_number ? "🚘 " + driver.car_number : "Номер не указан";
+
+    details.append(driverName,car,number);
+    driverRow.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "trip-actions";
+
+    const phone = String(driver.phone || "").trim();
+    const telegramId = String(driver.telegram_id || "").trim();
+    const username = String(driver.telegram_username || driver.username || "").replace(/^@/,"").trim();
+
+    if (phone) {
+      const call = document.createElement("a");
+      call.className = "trip-action call-action";
+      call.href = "tel:" + phone.replace(/[^\d+]/g,"");
+      call.innerHTML = '<span>☎</span><span>Позвонить</span>';
+      actions.appendChild(call);
+    }
+
+    if (username || telegramId) {
+      const message = document.createElement("a");
+      message.className = "trip-action message-action";
+      message.innerHTML = '<span>✉</span><span>Написать</span>';
+      message.href = username
+        ? "https://t.me/" + encodeURIComponent(username)
+        : "tg://user?id=" + encodeURIComponent(telegramId);
+      if (username) {
+        message.target = "_blank";
+        message.rel = "noopener noreferrer";
+      }
+      actions.appendChild(message);
+    }
 
     const book = document.createElement("button");
-    book.className = "primary";
-    book.textContent = "Забронировать";
+    book.className = "book-trip";
+    book.textContent = "Забронировать поездку";
     book.onclick = () => openBooking(trip);
 
-    item.append(route, info, price, seats, book);
+    item.append(top,route,date,driverRow);
+
+    if (actions.children.length) {
+      item.appendChild(actions);
+    } else {
+      const missing = document.createElement("div");
+      missing.className = "contact-missing";
+      missing.textContent = "Контакты водителя пока не указаны";
+      item.appendChild(missing);
+    }
+
+    item.appendChild(book);
+
+    if (trip.description) {
+      const description = document.createElement("div");
+      description.className = "trip-description";
+      description.textContent = trip.description;
+      item.appendChild(description);
+    }
+
     container.appendChild(item);
   });
 }
@@ -524,15 +658,11 @@ function renderTrips(trips) {
 /* BOOKING */
 function openBooking(trip) {
   if (!trip.id) return notify("У поездки отсутствует ID.");
-
-  const max = Math.min(Number(trip.available_seats) || 0, 6);
+  const max = Math.min(Number(trip.available_seats) || 0,6);
   if (max < 1) return notify("Свободных мест нет.");
 
   selectedTrip = trip;
-
-  $("bookingRoute").textContent =
-    trip.departure_city + " → " + trip.destination_city;
-
+  $("bookingRoute").textContent = trip.departure_city + " → " + trip.destination_city;
   $("bookingInfo").textContent =
     "Цена: " + Number(trip.price).toLocaleString("ru-RU") +
     " сум. Свободно мест: " + trip.available_seats;
@@ -540,10 +670,10 @@ function openBooking(trip) {
   const select = $("bookingSeats");
   select.replaceChildren();
 
-  for (let i=1; i<=max; i++) {
+  for (let i=1;i<=max;i++) {
     const option = document.createElement("option");
     option.value = i;
-    option.textContent = i + (i === 1 ? " место" : " места");
+    option.textContent = i + (i===1 ? " место" : " места");
     select.appendChild(option);
   }
 
@@ -561,58 +691,47 @@ function closeBooking() {
 
 async function submitBooking() {
   if (!selectedTrip?.id) return notify("Выберите поездку.");
-
   const name = $("passengerName").value.trim();
   const phone = $("passengerPhone").value.trim();
   const seats = Number($("bookingSeats").value);
 
   if (!name || !phone) return notify("Укажите имя и телефон.");
-
-  if (!Number.isInteger(seats) || seats < 1 ||
-      seats > Number(selectedTrip.available_seats)) {
+  if (!Number.isInteger(seats) || seats < 1 || seats > Number(selectedTrip.available_seats)) {
     return notify("Проверьте количество мест.");
   }
 
   const button = $("bookingButton");
   button.disabled = true;
-
   try {
-    const result = await callFunction("create-booking", {
-      initData: getInitData(),
-      trip_id: selectedTrip.id,
-      passenger_name: name,
-      passenger_phone: phone,
-      seats: seats
+    const result = await callFunction("create-booking",{
+      initData:getInitData(),
+      trip_id:selectedTrip.id,
+      passenger_name:name,
+      passenger_phone:phone,
+      seats:seats
     });
-
     if (!result.success) throw new Error(result.error || "Ошибка бронирования.");
-
     notify("Заявка отправлена водителю.");
     closeBooking();
     await searchTrips();
   } catch(e) {
     notify("Ошибка бронирования: " + e.message);
-  } finally {
-    button.disabled = false;
-  }
+  } finally { button.disabled = false; }
 }
 
 /* ROUTE SUBSCRIPTION */
 async function subscribeRoute() {
   const from = $("from").value.trim();
   const to = $("to").value.trim();
-
   if (!from || !to) return notify("Укажите города маршрута.");
 
   try {
-    const result = await callFunction("subscribe-route", {
-      initData: getInitData(),
-      departure_city: from,
-      destination_city: to
+    const result = await callFunction("subscribe-route",{
+      initData:getInitData(),
+      departure_city:from,
+      destination_city:to
     });
-
     if (!result.success) throw new Error(result.error || "Ошибка подписки.");
-
     notify(result.message || "Подписка создана.");
   } catch(e) {
     notify("Ошибка подписки: " + e.message);
@@ -631,37 +750,30 @@ async function publishTrip() {
   if (!departure || !destination || !time || !price) {
     return notify("Заполните все обязательные поля.");
   }
-
   if (departure.toLowerCase() === destination.toLowerCase()) {
     return notify("Города должны отличаться.");
   }
 
   const departureDate = new Date(time);
-
   if (!Number.isFinite(departureDate.getTime()) ||
-      departureDate.getTime() <= Date.now() ||
-      price <= 0) {
+      departureDate.getTime() <= Date.now() || price <= 0) {
     return notify("Проверьте время и цену.");
   }
 
   const button = $("publishButton");
   button.disabled = true;
-
   try {
-    const result = await callFunction("create-trip", {
-      initData: getInitData(),
-      departure_city: departure,
-      destination_city: destination,
-      departure_time: departureDate.toISOString(),
-      price: price,
-      available_seats: seats,
-      description: description
+    const result = await callFunction("create-trip",{
+      initData:getInitData(),
+      departure_city:departure,
+      destination_city:destination,
+      departure_time:departureDate.toISOString(),
+      price:price,
+      available_seats:seats,
+      description:description
     });
-
     if (!result.success) throw new Error(result.error || "Публикация не выполнена.");
-
     notify("Маршрут успешно опубликован!");
-
     $("departure").value = "";
     $("destination").value = "";
     $("departureTime").value = "";
@@ -669,27 +781,22 @@ async function publishTrip() {
     $("description").value = "";
   } catch(e) {
     notify("Ошибка публикации: " + e.message);
-  } finally {
-    button.disabled = false;
-  }
+  } finally { button.disabled = false; }
 }
 
 /* ADMIN API */
-async function adminRequest(action, extra = {}) {
-  return await callFunction("admin-api", {
-    initData: getInitData(),
-    action,
-    ...extra
+async function adminRequest(action,extra={}) {
+  return await callFunction("admin-api",{
+    initData:getInitData(),action,...extra
   });
 }
 
 async function checkAdmin() {
   if (!tg?.initData) return;
-
   try {
     await adminRequest("get_settings");
-
     adminReady = true;
+    if ($("adminNavButton")) return;
 
     const button = document.createElement("button");
     button.id = "adminNavButton";
@@ -697,11 +804,7 @@ async function checkAdmin() {
     button.style.marginBottom = "15px";
     button.textContent = "👑 Административная панель";
     button.onclick = openAdmin;
-
-    document.querySelector("main").insertBefore(
-      button,
-      $("searchPage")
-    );
+    document.querySelector("main").insertBefore(button,$("searchPage"));
   } catch(e) {
     adminReady = false;
     console.log("Admin access unavailable.");
@@ -710,18 +813,15 @@ async function checkAdmin() {
 
 async function openAdmin() {
   if (!adminReady) return notify("Доступ запрещён.");
-
   $("searchPage").classList.add("hidden");
   $("driverPage").classList.add("hidden");
   $("adminPage").classList.remove("hidden");
-
   $("navSearch").classList.remove("active");
   $("navDriver").classList.remove("active");
-
   await loadAdmin();
 }
 
-function addAdminText(container, text) {
+function addAdminText(container,text) {
   const el = document.createElement("div");
   el.className = "admin-item";
   el.textContent = text;
@@ -731,21 +831,19 @@ function addAdminText(container, text) {
 
 async function loadAdmin() {
   if (!adminReady) return;
-
   $("adminPayments").textContent = "Загрузка...";
   $("adminProfiles").textContent = "Загрузка...";
   $("adminDrivers").textContent = "Загрузка...";
   $("adminTrips").textContent = "Загрузка...";
 
   try {
-    const [payments, profiles, drivers, trips, settings] =
-      await Promise.all([
-        adminRequest("list_payments"),
-        adminRequest("list_profiles"),
-        adminRequest("list_drivers"),
-        adminRequest("list_trips"),
-        adminRequest("get_settings")
-      ]);
+    const [payments,profiles,drivers,trips,settings] = await Promise.all([
+      adminRequest("list_payments"),
+      adminRequest("list_profiles"),
+      adminRequest("list_drivers"),
+      adminRequest("list_trips"),
+      adminRequest("get_settings")
+    ]);
 
     renderPayments(payments.payments || []);
     renderProfiles(profiles.profiles || []);
@@ -753,29 +851,14 @@ async function loadAdmin() {
     renderAdminTrips(trips.trips || []);
 
     adminSettings = {};
+    (settings.settings || []).forEach(item => adminSettings[item.key] = item.value);
 
-    (settings.settings || []).forEach(item => {
-      adminSettings[item.key] = item.value;
-    });
-
-    $("adminVipPrice").value =
-      adminSettings.vip_price?.amount ?? "";
-
-    $("adminPromoPrice").value =
-      adminSettings.promotion_price?.amount ?? "";
-
-    $("adminVipDays").value =
-      adminSettings.vip_duration?.days ?? 30;
-
-    $("adminPromoDays").value =
-      adminSettings.promotion_duration?.days ?? 7;
-
-    $("adminCardNumber").value =
-      adminSettings.payment_details?.card_number ?? "";
-
-    $("adminCardHolder").value =
-      adminSettings.payment_details?.card_holder ?? "";
-
+    $("adminVipPrice").value = adminSettings.vip_price?.amount ?? "";
+    $("adminPromoPrice").value = adminSettings.promotion_price?.amount ?? "";
+    $("adminVipDays").value = adminSettings.vip_duration?.days ?? 30;
+    $("adminPromoDays").value = adminSettings.promotion_duration?.days ?? 7;
+    $("adminCardNumber").value = adminSettings.payment_details?.card_number ?? "";
+    $("adminCardHolder").value = adminSettings.payment_details?.card_holder ?? "";
   } catch(e) {
     notify("Ошибка административной панели: " + e.message);
   }
@@ -784,15 +867,13 @@ async function loadAdmin() {
 function renderPayments(items) {
   const container = $("adminPayments");
   container.replaceChildren();
-
   if (!items.length) {
     container.textContent = "Платежей пока нет.";
     return;
   }
 
   items.forEach(p => {
-    const card = addAdminText(
-      container,
+    const card = addAdminText(container,
       "ID: " + p.id +
       "\nПользователь Telegram: " + p.telegram_id +
       "\nТип: " + p.payment_type +
@@ -808,174 +889,127 @@ function renderPayments(items) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Открыть чек";
-      card.appendChild(document.createElement("br"));
-      card.appendChild(link);
+      card.append(document.createElement("br"),link);
     }
 
     if (p.status === "pending") {
       const approve = document.createElement("button");
       approve.className = "primary";
       approve.textContent = "Подтвердить оплату";
-      approve.onclick = () => reviewPayment(p.id, true);
+      approve.onclick = () => reviewPayment(p.id,true);
 
       const reject = document.createElement("button");
       reject.className = "secondary danger";
       reject.textContent = "Отклонить оплату";
-      reject.onclick = () => reviewPayment(p.id, false);
-
-      card.append(approve, reject);
+      reject.onclick = () => reviewPayment(p.id,false);
+      card.append(approve,reject);
     }
   });
 }
 
-async function reviewPayment(id, approve) {
+async function reviewPayment(id,approve) {
   const message = approve
     ? "Вы действительно проверили поступление денег и подтверждаете платёж?"
     : "Вы действительно хотите отклонить платёж?";
-
   if (!confirm(message)) return;
 
   try {
-    await adminRequest("review_payment", {
-      payment_id: id,
-      approve: approve,
-      note: approve ? "Оплата проверена администратором" : "Платёж отклонён администратором"
+    await adminRequest("review_payment",{
+      payment_id:id,
+      approve:approve,
+      note:approve ? "Оплата проверена администратором" : "Платёж отклонён администратором"
     });
-
     notify(approve ? "Оплата подтверждена." : "Платёж отклонён.");
     await loadAdmin();
-  } catch(e) {
-    notify("Ошибка: " + e.message);
-  }
+  } catch(e) { notify("Ошибка: " + e.message); }
 }
 
 function renderProfiles(items) {
   const container = $("adminProfiles");
   container.replaceChildren();
-
-  if (!items.length) {
-    container.textContent = "Пассажиров пока нет.";
-    return;
-  }
-
-  items.forEach(p => {
-    addAdminText(
-      container,
-      (p.full_name || "Без имени") +
-      "\nTelegram ID: " + p.telegram_id +
-      "\nТелефон: " + (p.phone || "Не указан")
-    );
-  });
+  if (!items.length) return container.textContent = "Пассажиров пока нет.";
+  items.forEach(p => addAdminText(container,
+    (p.full_name || "Без имени") +
+    "\nTelegram ID: " + p.telegram_id +
+    "\nТелефон: " + (p.phone || "Не указан")
+  ));
 }
 
 function renderDrivers(items) {
   const container = $("adminDrivers");
   container.replaceChildren();
-
-  if (!items.length) {
-    container.textContent = "Водителей пока нет.";
-    return;
-  }
-
-  items.forEach(d => {
-    addAdminText(
-      container,
-      (d.full_name || "Без имени") +
-      "\nTelegram ID: " + d.telegram_id +
-      "\nТелефон: " + (d.phone || "—") +
-      "\nАвтомобиль: " + (d.car_model || "—") +
-      "\nНомер: " + (d.car_number || "—")
-    );
-  });
+  if (!items.length) return container.textContent = "Водителей пока нет.";
+  items.forEach(d => addAdminText(container,
+    (d.full_name || "Без имени") +
+    "\nTelegram ID: " + d.telegram_id +
+    "\nТелефон: " + (d.phone || "—") +
+    "\nАвтомобиль: " + (d.car_model || "—") +
+    "\nНомер: " + (d.car_number || "—")
+  ));
 }
 
 function renderAdminTrips(items) {
   const container = $("adminTrips");
   container.replaceChildren();
-
-  if (!items.length) {
-    container.textContent = "Маршрутов пока нет.";
-    return;
-  }
-
-  items.forEach(t => {
-    addAdminText(
-      container,
-      (t.departure_city || "—") + " → " + (t.destination_city || "—") +
-      "\nВремя: " + (t.departure_time || "—") +
-      "\nЦена: " + (t.price || "—") +
-      "\nМест: " + (t.available_seats ?? "—") +
-      "\nID водителя: " + (t.driver_id || "—")
-    );
-  });
+  if (!items.length) return container.textContent = "Маршрутов пока нет.";
+  items.forEach(t => addAdminText(container,
+    (t.departure_city || "—") + " → " + (t.destination_city || "—") +
+    "\nВремя: " + (t.departure_time || "—") +
+    "\nЦена: " + (t.price || "—") +
+    "\nМест: " + (t.available_seats ?? "—") +
+    "\nID водителя: " + (t.driver_id || "—")
+  ));
 }
 
 async function saveAdminSetting(key) {
   let value;
-
-  if (key === "vip_price") {
-    value = {amount: Number($("adminVipPrice").value), currency:"UZS"};
-  }
-
-  if (key === "promotion_price") {
-    value = {amount: Number($("adminPromoPrice").value), currency:"UZS"};
-  }
-
-  if (key === "vip_duration") {
-    value = {days: Number($("adminVipDays").value)};
-  }
-
-  if (key === "promotion_duration") {
-    value = {days: Number($("adminPromoDays").value)};
-  }
-
-  if (key === "payment_details") {
-    value = {
-      card_number: $("adminCardNumber").value.trim(),
-      card_holder: $("adminCardHolder").value.trim()
-    };
-  }
+  if (key === "vip_price") value = {amount:Number($("adminVipPrice").value),currency:"UZS"};
+  if (key === "promotion_price") value = {amount:Number($("adminPromoPrice").value),currency:"UZS"};
+  if (key === "vip_duration") value = {days:Number($("adminVipDays").value)};
+  if (key === "promotion_duration") value = {days:Number($("adminPromoDays").value)};
+  if (key === "payment_details") value = {
+    card_number:$("adminCardNumber").value.trim(),
+    card_holder:$("adminCardHolder").value.trim()
+  };
 
   try {
-    await adminRequest("update_setting", {key, value});
+    await adminRequest("update_setting",{key,value});
     notify("Настройки сохранены.");
     await loadAdmin();
-  } catch(e) {
-    notify("Ошибка сохранения: " + e.message);
-  }
+  } catch(e) { notify("Ошибка сохранения: " + e.message); }
 }
 
 /* LANGUAGE */
 function toggleLang() {
   uz = !uz;
-
   const t = uz ? {
-    subtitle:"O‘ZBEKISTON BO‘YLAB PREMIUM SAFARLAR",
-    hero:"Safar toping. Yo‘nalish joylang. Qulay sayohat qiling.",
-    search:"Safar topish",
+    subtitle:"O‘ZBEKISTON BO‘YLAB SAFARLAR",
+    heroTitle:"Bugun qayerga yo‘l olamiz?",
+    hero:"Qulay safarlarni toping va yangi yo‘nalishlarni kashf eting.",
+    search:"Men yo‘lovchiman",
     driver:"Men haydovchiman",
-    searchTitle:"Safar qidirish",
+    searchTitle:"Safaringizni topamiz",
     from:"Qayerdan",
     to:"Qayerga",
     available:"Mavjud safarlar",
-    register:"Haydovchini ro‘yxatdan o‘tkazish",
-    publish:"Safarni joylash",
-    searchButton:"Safar topish"
+    register:"MANZIL haydovchisi bo‘lish",
+    searchButton:"Yo‘nalishlarni topish"
   } : {
-    subtitle:"ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ",
-    hero:"Находите поездки. Публикуйте маршруты. Путешествуйте удобно.",
-    search:"Найти поездку",
+    subtitle:"ПОЕЗДКИ ПО ВСЕМУ УЗБЕКИСТАНУ",
+    heroTitle:"Куда направимся сегодня?",
+    hero:"Находите удобные поездки и открывайте новые маршруты.",
+    search:"Я пассажир",
     driver:"Я водитель",
-    searchTitle:"Поиск поездки",
-    from:"Откуда",
-    to:"Куда",
+    searchTitle:"Найдём вашу поездку",
+    from:"Город отправления",
+    to:"Город прибытия",
     available:"Доступные поездки",
-    register:"Регистрация водителя",
-    publish:"Опубликовать поездку",
-    searchButton:"Найти поездку"
+    register:"Стать водителем MANZIL",
+    searchButton:"Найти маршруты"
   };
 
   $("subtitle").textContent = t.subtitle;
+  $("heroTitle").textContent = t.heroTitle;
   $("heroText").textContent = t.hero;
   $("navSearch").textContent = t.search;
   $("navDriver").textContent = t.driver;
@@ -984,14 +1018,14 @@ function toggleLang() {
   $("toLabel").textContent = t.to;
   $("availableTitle").textContent = t.available;
   $("registerTitle").textContent = t.register;
+  $("searchButton").textContent = t.searchButton;
 }
 
 /* STARTUP */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded",() => {
   if (tg?.initDataUnsafe?.user) {
     const user = tg.initDataUnsafe.user;
-    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
-
+    const name = [user.first_name,user.last_name].filter(Boolean).join(" ");
     $("profileName").value = name;
     $("passengerName").value = name;
     checkAdmin();
