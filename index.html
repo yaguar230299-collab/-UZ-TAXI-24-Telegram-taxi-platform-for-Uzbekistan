@@ -726,6 +726,73 @@ function toggleLang() {
   setText("registerButton", t.registerButton);
   setText("publishButton", t.publishButton);
 }
+  
+/* MANZIL 24/7 — ADMIN PANEL */
+
+async function openAdminDashboard() {
+  const panel = document.getElementById("manzilAdminPanel");
+  const content = document.getElementById("manzilAdminContent");
+
+  panel.style.display = "block";
+  content.textContent = "Загрузка данных...";
+
+  try {
+    const result = await callFunction("admin-dashboard", {
+      initData: getInitData()
+    });
+
+    if (!result.success) {
+      throw new Error(result.error || "Нет доступа");
+    }
+
+    const stats = result.statistics;
+
+    content.innerHTML = `
+      <h3>Статистика MANZIL 24/7</h3>
+      <p>Водителей: ${stats.drivers}</p>
+      <p>Маршрутов: ${stats.trips}</p>
+      <p>Бронирований: ${stats.bookings}</p>
+      <h3>Последние бронирования</h3>
+      <div id="manzilAdminBookings"></div>
+    `;
+
+    const list = document.getElementById("manzilAdminBookings");
+
+    (result.recentBookings || []).forEach(item => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:12px;margin:8px 0;background:#222;border-radius:10px";
+
+      card.textContent =
+        `${item.passenger_name || "Пассажир"} — ${item.seats} мест. Статус: ${item.status}`;
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    content.textContent = "Ошибка: " + error.message;
+  }
+}
+
+const adminButton = document.createElement("button");
+adminButton.textContent = "АДМИН-ПАНЕЛЬ";
+adminButton.style.cssText =
+  "display:block;width:100%;padding:15px;margin:15px 0;background:#d4af37;color:#000;border:0;border-radius:10px;font-weight:bold";
+
+adminButton.onclick = openAdminDashboard;
+
+document.body.appendChild(adminButton);
+
+const adminPanel = document.createElement("div");
+adminPanel.id = "manzilAdminPanel";
+adminPanel.style.cssText =
+  "display:none;padding:18px;margin:15px;background:#111;color:white;border-radius:12px";
+
+adminPanel.innerHTML =
+  '<h2>MANZIL 24/7 — Администратор</h2><div id="manzilAdminContent"></div>';
+
+document.body.appendChild(adminPanel);
+
 </script>
 
 </body>
