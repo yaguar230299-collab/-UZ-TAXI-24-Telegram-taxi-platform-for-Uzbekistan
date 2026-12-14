@@ -6,55 +6,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>MANZIL 24/7</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#080808;--panel:#151515;--gold:#d7ad55;
-  --gold2:#f2d58b;--white:#f7f5ef;--muted:#aaa69b;
-  --line:#393329;--green:#4dbb83;--red:#e16b6b;
+--bg:#080808;--panel:#151515;--gold:#d7ad55;
+--gold2:#f2d58b;--white:#f7f5ef;--muted:#aaa69b;
+--line:#393329;--green:#4dbb83
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{padding:25px 20px 24px;background:linear-gradient(145deg,#17140e,#080808 75%);border-bottom:1px solid #493a20}
+header{padding:25px 20px;background:linear-gradient(145deg,#17140e,#080808 75%);border-bottom:1px solid #493a20}
 .header-top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:Montserrat,sans-serif;font-size:25px;font-weight:900;letter-spacing:1.5px}
+.logo{font-family:Montserrat;font-size:25px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
-.lang{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
-.subtitle{color:var(--muted);font-size:12px;margin:12px 0 0;letter-spacing:.5px}
-.hero{margin:17px auto 0;max-width:600px;padding:18px;border:1px solid #5b4724;border-radius:15px;background:linear-gradient(120deg,#282015,#11100d)}
-.hero strong{display:block;color:var(--gold2);font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:1px}
-.hero p{color:#c3bba9;font-size:12px;margin:7px 0 0}
+.lang{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:9px;padding:8px 11px;font-size:12px}
+.subtitle{color:var(--muted);font-size:12px;margin:12px 0 0}
+.hero{margin-top:17px;padding:18px;border:1px solid #5b4724;border-radius:15px;background:linear-gradient(120deg,#282015,#11100d)}
+.hero strong{display:block;color:var(--gold2);font-size:15px}
+.hero p{color:#c3bba9;font-size:12px;margin-bottom:0}
 main{max-width:600px;padding:17px;margin:auto}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
 .nav button{padding:13px 7px;background:#171717;color:#bcb6a8;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px}
-.nav button.active{background:linear-gradient(120deg,#d9b45e,#a77b2e);color:#15110a;border-color:var(--gold)}
+.nav button.active{background:linear-gradient(120deg,#d9b45e,#a77b2e);color:#15110a}
 .card{background:var(--panel);padding:18px;border-radius:15px;margin-bottom:15px;border:1px solid #302b22;box-shadow:0 8px 25px #0005}
-h2{font-family:Montserrat,sans-serif;font-size:17px;margin:0 0 15px;font-weight:800}
-h3{font-size:14px;margin:0 0 8px}
+h2{font-family:Montserrat;font-size:17px;margin:0 0 15px}
 label{display:block;color:var(--gold2);font-size:12px;margin:13px 0 7px;font-weight:600}
 input,select,textarea{width:100%;padding:13px;border:1px solid #403b31;border-radius:10px;background:#101010;color:white;font-size:14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-input::placeholder,textarea::placeholder{color:#777}
 textarea{min-height:75px;resize:vertical}
-.primary{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;color:#15110a;background:linear-gradient(120deg,#f0d28a,#bd9140);font-weight:800;font-size:14px}
+.primary{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;color:#15110a;background:linear-gradient(120deg,#f0d28a,#bd9140);font-weight:800}
 .secondary{width:100%;padding:12px;border-radius:10px;color:var(--gold2);background:#211d15;border:1px solid #66502a;font-weight:700}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5;cursor:wait}
 .note{color:var(--muted);font-size:11px;line-height:1.6}
 .hidden{display:none!important}
 .trip{background:#171717;border:1px solid #514126;border-radius:13px;padding:15px;margin-bottom:12px}
-.trip-route{color:var(--gold2);font-family:Montserrat,sans-serif;font-weight:800;font-size:15px}
+.trip-route{color:var(--gold2);font-weight:800;font-size:15px}
 .trip-info{color:#c0b9aa;font-size:12px;line-height:1.8;margin-top:9px}
 .price{font-size:19px;font-weight:800;color:var(--gold2);margin-top:9px}
 .status{font-size:12px;color:var(--green);margin-top:8px}
-.divider{height:1px;background:#393329;margin:17px 0}
-.section-title{margin:20px 0 12px;font-family:Montserrat,sans-serif;font-size:15px;font-weight:800}
+.section-title{margin:20px 0 12px;font-weight:800;font-size:15px}
 .empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:13px;line-height:1.6}
 .vip{background:linear-gradient(135deg,#2c2416,#12100c);border:1px solid #82652e}
 .vip h2{color:var(--gold2)}
@@ -64,115 +58,114 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 </head>
 
 <body>
+
 <header>
-  <div class="header-top">
-    <div class="logo">MANZIL <span>24/7</span></div>
-    <button class="lang" onclick="toggleLang()">UZ / RU</button>
-  </div>
-  <p class="subtitle" id="subtitle">ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ</p>
-  <div class="hero">
-    <strong>ВАШ ПУТЬ — НАША ЗАБОТА</strong>
-    <p id="heroText">Находите поездки. Публикуйте маршруты. Путешествуйте удобно.</p>
-  </div>
+<div class="header-top">
+<div class="logo">MANZIL <span>24/7</span></div>
+<button class="lang" onclick="toggleLang()">UZ / RU</button>
+</div>
+<p class="subtitle" id="subtitle">ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ</p>
+<div class="hero">
+<strong>ВАШ ПУТЬ — НАША ЗАБОТА</strong>
+<p id="heroText">Находите поездки. Публикуйте маршруты. Путешествуйте удобно.</p>
+</div>
 </header>
 
 <main>
-  <div class="nav">
-    <button id="navSearch" class="active" onclick="showPage('search')">Найти поездку</button>
-    <button id="navDriver" onclick="showPage('driver')">Я водитель</button>
-  </div>
 
-  <section id="searchPage">
-    <div class="card">
-      <h2 id="searchTitle">Поиск поездки</h2>
-      <label id="fromLabel">Откуда</label>
-      <input id="from" placeholder="Например, Коканд">
-      <label id="toLabel">Куда</label>
-      <input id="to" placeholder="Например, Ташкент">
-      <label id="dateLabel">Дата отправления (необязательно)</label>
-      <input id="searchDate" type="date">
-      <button class="primary" id="searchButton" onclick="searchTrips()">Найти поездку</button>
-      <button class="secondary" style="margin-top:10px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
-      <p class="note" id="subscribeNote">Получайте уведомления о новых поездках по выбранному маршруту.</p>
-    </div>
+<div class="nav">
+<button id="navSearch" class="active" onclick="showPage('search')">Найти поездку</button>
+<button id="navDriver" onclick="showPage('driver')">Я водитель</button>
+</div>
 
-    <div class="section-title" id="availableTitle">Доступные поездки</div>
-    <div id="results">
-      <div class="card empty">Укажите маршрут и нажмите «Найти поездку».</div>
-    </div>
+<section id="searchPage">
+<div class="card">
+<h2 id="searchTitle">Поиск поездки</h2>
+<label id="fromLabel">Откуда</label>
+<input id="from" placeholder="Например, Коканд">
+<label id="toLabel">Куда</label>
+<input id="to" placeholder="Например, Ташкент">
+<label>Дата отправления</label>
+<input id="searchDate" type="date">
+<button class="primary" id="searchButton" onclick="searchTrips()">Найти поездку</button>
+<button class="secondary" style="margin-top:10px" onclick="subscribeRoute()">🔔 Подписаться на маршрут</button>
+<p class="note">Получайте уведомления о новых поездках по выбранному маршруту.</p>
+</div>
 
-    <div id="bookingCard" class="card hidden">
-      <h2>🚘 Бронирование поездки</h2>
-      <p id="bookingRoute" class="trip-route"></p>
-      <p id="bookingInfo" class="note"></p>
+<div class="section-title" id="availableTitle">Доступные поездки</div>
+<div id="results">
+<div class="card empty">Укажите маршрут и нажмите «Найти поездку».</div>
+</div>
 
-      <label>Ваше имя</label>
-      <input id="passengerName" placeholder="Введите имя">
+<div id="bookingCard" class="card hidden">
+<h2>🚘 Бронирование поездки</h2>
+<p id="bookingRoute" class="trip-route"></p>
+<p id="bookingInfo" class="note"></p>
+<label>Ваше имя</label>
+<input id="passengerName" placeholder="Введите имя">
+<label>Ваш телефон</label>
+<input id="passengerPhone" type="tel" placeholder="+998 90 123 45 67">
+<label>Количество мест</label>
+<select id="bookingSeats">
+<option value="1">1 место</option>
+<option value="2">2 места</option>
+<option value="3">3 места</option>
+<option value="4">4 места</option>
+<option value="5">5 мест</option>
+<option value="6">6 мест</option>
+</select>
+<button class="primary" id="bookingButton" onclick="submitBooking()">Отправить заявку</button>
+<button class="secondary" style="margin-top:10px" onclick="closeBooking()">Отмена</button>
+<p class="note">Заявка ожидает подтверждения водителем.</p>
+</div>
+</section>
 
-      <label>Ваш телефон</label>
-      <input id="passengerPhone" type="tel" placeholder="+998 90 123 45 67">
+<section id="driverPage" class="hidden">
+<div class="card">
+<h2>Регистрация водителя</h2>
+<label>Ваше имя</label>
+<input id="name" placeholder="Введите имя">
+<label>Номер телефона</label>
+<input id="phone" type="tel" placeholder="+998 90 123 45 67">
+<label>Марка автомобиля</label>
+<input id="car" placeholder="Chevrolet Cobalt">
+<label>Государственный номер машины</label>
+<input id="carNumber" placeholder="01 A 123 BC">
+<button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
+<p class="note">Регистрация бесплатная. Комиссия с поездок не взимается.</p>
+</div>
 
-      <label>Количество мест</label>
-      <select id="bookingSeats">
-        <option value="1">1 место</option>
-        <option value="2">2 места</option>
-        <option value="3">3 места</option>
-        <option value="4">4 места</option>
-        <option value="5">5 мест</option>
-        <option value="6">6 мест</option>
-      </select>
+<div class="card">
+<h2>Опубликовать поездку</h2>
+<label>Город отправления</label>
+<input id="departure" placeholder="Коканд">
+<label>Город назначения</label>
+<input id="destination" placeholder="Ташкент">
+<label>Дата и время отправления</label>
+<input id="departureTime" type="datetime-local">
+<label>Цена за пассажира (сум)</label>
+<input id="price" type="number" min="1" placeholder="100000">
+<label>Свободные места</label>
+<select id="seats">
+<option value="1">1 место</option>
+<option value="2">2 места</option>
+<option value="3" selected>3 места</option>
+<option value="4">4 места</option>
+<option value="5">5 мест</option>
+<option value="6">6 мест</option>
+</select>
+<label>Дополнительная информация</label>
+<textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
+<button class="primary" id="publishButton" onclick="publishTrip()">Опубликовать маршрут</button>
+<p class="note">Публикация обычных маршрутов бесплатная.</p>
+</div>
 
-      <button class="primary" id="bookingButton" onclick="submitBooking()">Отправить заявку</button>
-      <button class="secondary" style="margin-top:10px" onclick="closeBooking()">Отмена</button>
-      <p class="note">Заявка будет отправлена водителю для подтверждения. Бронирование ещё не означает подтверждение поездки.</p>
-    </div>
-  </section>
+<div class="card vip">
+<h2>⭐ MANZIL VIP</h2>
+<p class="note">Платное продвижение маршрутов, VIP-подписка и реклама. Подключение оплаты будет отдельным этапом.</p>
+</div>
+</section>
 
-  <section id="driverPage" class="hidden">
-    <div class="card">
-      <h2 id="registerTitle">Регистрация водителя</h2>
-      <label id="nameLabel">Ваше имя</label>
-      <input id="name" placeholder="Введите имя">
-      <label id="phoneLabel">Номер телефона</label>
-      <input id="phone" type="tel" placeholder="+998 90 123 45 67">
-      <label id="carLabel">Марка автомобиля</label>
-      <input id="car" placeholder="Chevrolet Cobalt">
-      <label id="numberLabel">Государственный номер машины</label>
-      <input id="carNumber" placeholder="01 A 123 BC">
-      <button class="primary" id="registerButton" onclick="registerDriver()">Зарегистрироваться</button>
-      <p class="note">Регистрация бесплатная. Комиссия с поездок не взимается.</p>
-    </div>
-
-    <div class="card">
-      <h2 id="publishTitle">Опубликовать поездку</h2>
-      <label id="departureLabel">Город отправления</label>
-      <input id="departure" placeholder="Коканд">
-      <label id="destinationLabel">Город назначения</label>
-      <input id="destination" placeholder="Ташкент">
-      <label id="departureTimeLabel">Дата и время отправления</label>
-      <input id="departureTime" type="datetime-local">
-      <label id="priceLabel">Цена за пассажира (сум)</label>
-      <input id="price" type="number" min="1" placeholder="100000">
-      <label id="seatsLabel">Свободные места</label>
-      <select id="seats">
-        <option value="1">1 место</option>
-        <option value="2">2 места</option>
-        <option value="3" selected>3 места</option>
-        <option value="4">4 места</option>
-        <option value="5">5 мест</option>
-        <option value="6">6 мест</option>
-      </select>
-      <label id="descriptionLabel">Дополнительная информация</label>
-      <textarea id="description" placeholder="Например, выезд с автовокзала"></textarea>
-      <button class="primary" id="publishButton" onclick="publishTrip()">Опубликовать маршрут</button>
-      <p class="note">Публикация обычных маршрутов бесплатная.</p>
-    </div>
-
-    <div class="card vip">
-      <h2>⭐ MANZIL VIP</h2>
-      <p class="note">Премиальное продвижение маршрутов, VIP-подписка и дополнительные возможности появятся после подключения платёжной системы.</p>
-    </div>
-  </section>
 </main>
 
 <footer>MANZIL 24/7 · UZBEKISTAN · PREMIUM TRAVEL</footer>
@@ -181,18 +174,23 @@ footer{text-align:center;color:#777064;font-size:11px;padding:22px;border-top:1p
 <script>
 "use strict";
 
+/* SUPABASE SETTINGS */
 const SUPABASE_URL = "https://yuqledjdthrbhzrbmoiu.supabase.co";
 
-const SUPABASE_ANON_KEY =
-sb_publishable_sKb-ZRaU-SSYMIIh5eSaRw_VPKxKDbA
+/* Укажи здесь точный Publishable key из Supabase */
+const SUPABASE_ANON_KEY = "sb_publishable_sKb-ZRaU-SSYMIIh5eSaRw_VPKxKDbA";
 
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
   tg.ready();
   tg.expand();
-  tg.setHeaderColor("#080808");
-  tg.setBackgroundColor("#080808");
+  try {
+    tg.setHeaderColor("#080808");
+    tg.setBackgroundColor("#080808");
+  } catch (e) {
+    console.warn(e);
+  }
 }
 
 let uz = false;
@@ -204,18 +202,25 @@ function notify(message) {
   const box = $("toast");
   box.textContent = message;
   box.style.display = "block";
-  setTimeout(() => box.style.display = "none", 4000);
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    box.style.display = "none";
+  }, 4000);
 }
 
 function getInitData() {
   if (!tg || !tg.initData) {
-    throw new Error("Откройте приложение через Telegram.");
+    throw new Error("Откройте приложение через Telegram, а не обычный браузер.");
   }
   return tg.initData;
 }
 
-// ИСПРАВЛЕННЫЙ ЗАПРОС SUPABASE
+/* SUPABASE REQUEST */
 async function callFunction(name, body) {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error("Не настроено подключение Supabase.");
+  }
+
   const response = await fetch(
     SUPABASE_URL + "/functions/v1/" + name,
     {
@@ -229,7 +234,14 @@ async function callFunction(name, body) {
     }
   );
 
-  const result = await response.json().catch(() => ({}));
+  const text = await response.text();
+  let result = {};
+
+  try {
+    result = text ? JSON.parse(text) : {};
+  } catch {
+    result = { error: text || "Сервер вернул неправильный ответ." };
+  }
 
   if (!response.ok) {
     throw new Error(
@@ -249,7 +261,7 @@ function showPage(page) {
   $("navDriver").classList.toggle("active", page === "driver");
 }
 
-// РЕГИСТРАЦИЯ ВОДИТЕЛЯ
+/* DRIVER REGISTRATION */
 async function registerDriver() {
   const name = $("name").value.trim();
   const phone = $("phone").value.trim();
@@ -262,25 +274,32 @@ async function registerDriver() {
   }
 
   const button = $("registerButton");
+
+  if (button.disabled) return;
+
   button.disabled = true;
   button.textContent = "Отправка...";
 
   try {
+    const initData = getInitData();
+
     const result = await callFunction("register-driver", {
-      initData: getInitData(),
+      initData: initData,
       full_name: name,
-      phone,
+      phone: phone,
       car_name: car,
       car_number: number
     });
 
-    if (result.success === false) {
+    if (result.success !== true) {
       throw new Error(result.error || "Регистрация не выполнена.");
     }
 
     notify("Регистрация водителя успешно сохранена!");
     alert("Добро пожаловать в MANZIL 24/7!");
+
   } catch (error) {
+    console.error("Registration error:", error);
     alert("Ошибка регистрации: " + error.message);
   } finally {
     button.disabled = false;
@@ -288,7 +307,7 @@ async function registerDriver() {
   }
 }
 
-// ПОИСК ПОЕЗДОК
+/* SEARCH TRIPS */
 async function searchTrips() {
   const from = $("from").value.trim();
   const to = $("to").value.trim();
@@ -302,10 +321,15 @@ async function searchTrips() {
   const button = $("searchButton");
   button.disabled = true;
   button.textContent = "Поиск...";
-  $("results").innerHTML = '<div class="card empty">Ищем доступные поездки...</div>';
+
+  $("results").innerHTML =
+    '<div class="card empty">Ищем поездки...</div>';
 
   try {
-    const result = await callFunction("search-trips", { from, to });
+    const result = await callFunction("search-trips", {
+      from: from,
+      to: to
+    });
 
     let trips = Array.isArray(result)
       ? result
@@ -321,12 +345,15 @@ async function searchTrips() {
     }
 
     renderTrips(trips);
+
   } catch (error) {
-    $("results").innerHTML = "";
-    const errorBox = document.createElement("div");
-    errorBox.className = "card empty";
-    errorBox.textContent = "Не удалось выполнить поиск: " + error.message;
-    $("results").appendChild(errorBox);
+    console.error(error);
+    $("results").textContent = "";
+    const box = document.createElement("div");
+    box.className = "card empty";
+    box.textContent = "Ошибка поиска: " + error.message;
+    $("results").appendChild(box);
+
   } finally {
     button.disabled = false;
     button.textContent = uz ? "Safar topish" : "Найти поездку";
@@ -338,7 +365,8 @@ function renderTrips(trips) {
   container.innerHTML = "";
 
   if (!trips.length) {
-    container.innerHTML = '<div class="card empty">По этому маршруту пока нет доступных поездок.</div>';
+    container.innerHTML =
+      '<div class="card empty">По этому маршруту пока нет доступных поездок.</div>';
     return;
   }
 
@@ -357,7 +385,9 @@ function renderTrips(trips) {
     info.className = "trip-info";
 
     const date = trip.departure_time
-      ? new Date(trip.departure_time).toLocaleString(uz ? "uz-UZ" : "ru-RU")
+      ? new Date(trip.departure_time).toLocaleString(
+          uz ? "uz-UZ" : "ru-RU"
+        )
       : "Время не указано";
 
     info.textContent =
@@ -367,11 +397,13 @@ function renderTrips(trips) {
 
     const price = document.createElement("div");
     price.className = "price";
-    price.textContent = Number(trip.price || 0).toLocaleString("ru-RU") + " сум";
+    price.textContent =
+      Number(trip.price || 0).toLocaleString("ru-RU") + " сум";
 
     const seats = document.createElement("div");
     seats.className = "status";
-    seats.textContent = "Свободных мест: " + (trip.available_seats ?? "—");
+    seats.textContent =
+      "Свободных мест: " + (trip.available_seats ?? "—");
 
     const bookButton = document.createElement("button");
     bookButton.className = "primary";
@@ -383,10 +415,20 @@ function renderTrips(trips) {
   });
 }
 
-// ОТКРЫТЬ ФОРМУ БРОНИРОВАНИЯ
+/* BOOKING */
 function openBooking(trip) {
   if (!trip.id) {
-    notify("У этой поездки отсутствует номер маршрута. Обратитесь к администратору.");
+    notify("У поездки отсутствует ID.");
+    return;
+  }
+
+  const maxSeats = Math.min(
+    Number(trip.available_seats) || 0,
+    6
+  );
+
+  if (maxSeats < 1) {
+    notify("Свободных мест больше нет.");
     return;
   }
 
@@ -397,9 +439,8 @@ function openBooking(trip) {
 
   $("bookingInfo").textContent =
     "Цена: " + Number(trip.price || 0).toLocaleString("ru-RU") +
-    " сум за место. Свободно мест: " + trip.available_seats;
+    " сум. Свободно мест: " + trip.available_seats;
 
-  const maxSeats = Math.min(Number(trip.available_seats) || 0, 6);
   const select = $("bookingSeats");
   select.innerHTML = "";
 
@@ -410,20 +451,16 @@ function openBooking(trip) {
     select.appendChild(option);
   }
 
-  if (maxSeats < 1) {
-    notify("Свободных мест больше нет.");
-    return;
-  }
-
   $("bookingCard").classList.remove("hidden");
-  $("bookingCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("bookingCard").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 
-  if (tg?.initDataUnsafe?.user) {
+  if (tg?.initDataUnsafe?.user && !$("passengerName").value) {
     const user = tg.initDataUnsafe.user;
-    if (!$("passengerName").value) {
-      $("passengerName").value =
-        [user.first_name, user.last_name].filter(Boolean).join(" ");
-    }
+    $("passengerName").value =
+      [user.first_name, user.last_name].filter(Boolean).join(" ");
   }
 }
 
@@ -432,7 +469,6 @@ function closeBooking() {
   $("bookingCard").classList.add("hidden");
 }
 
-// ОТПРАВИТЬ БРОНИРОВАНИЕ
 async function submitBooking() {
   if (!selectedTrip?.id) {
     notify("Сначала выберите поездку.");
@@ -444,19 +480,22 @@ async function submitBooking() {
   const seats = Number($("bookingSeats").value);
 
   if (!name || !phone) {
-    notify("Укажите имя и номер телефона.");
+    notify("Укажите имя и телефон.");
     return;
   }
 
-  if (!Number.isInteger(seats) || seats < 1 ||
+  if (!Number.isInteger(seats) ||
+      seats < 1 ||
       seats > Number(selectedTrip.available_seats)) {
-    notify("Проверьте количество свободных мест.");
+    notify("Проверьте количество мест.");
     return;
   }
 
   const button = $("bookingButton");
+  if (button.disabled) return;
+
   button.disabled = true;
-  button.textContent = "Отправка заявки...";
+  button.textContent = "Отправка...";
 
   try {
     const result = await callFunction("create-booking", {
@@ -464,23 +503,18 @@ async function submitBooking() {
       trip_id: selectedTrip.id,
       passenger_name: name,
       passenger_phone: phone,
-      seats
+      seats: seats
     });
 
-    if (!result.success) {
-      throw new Error(result.error || "Не удалось создать бронирование.");
+    if (result.success !== true) {
+      throw new Error(result.error || "Не удалось создать заявку.");
     }
 
+    const bookingId = result.booking_id || result.id || "создан";
     $("bookingCard").classList.add("hidden");
     selectedTrip = null;
 
-    alert(
-      "Заявка отправлена!\n\n" +
-      "Номер бронирования: " + result.booking_id +
-      "\nСтатус: ожидает подтверждения водителем."
-    );
-
-    notify("Заявка отправлена водителю.");
+    alert("Заявка отправлена!\nНомер бронирования: " + bookingId);
     await searchTrips();
 
   } catch (error) {
@@ -491,7 +525,7 @@ async function submitBooking() {
   }
 }
 
-// ПОДПИСКА НА МАРШРУТ
+/* ROUTE SUBSCRIPTION */
 async function subscribeRoute() {
   const from = $("from").value.trim();
   const to = $("to").value.trim();
@@ -508,17 +542,18 @@ async function subscribeRoute() {
       destination_city: to
     });
 
-    if (result.success) {
-      notify(result.message || "Подписка на маршрут создана!");
-    } else {
+    if (result.success !== true) {
       throw new Error(result.error || "Не удалось создать подписку.");
     }
+
+    notify(result.message || "Подписка создана!");
+
   } catch (error) {
     alert("Ошибка подписки: " + error.message);
   }
 }
 
-// ПУБЛИКАЦИЯ ПОЕЗДКИ
+/* PUBLISH TRIP */
 async function publishTrip() {
   const departure = $("departure").value.trim();
   const destination = $("destination").value.trim();
@@ -537,7 +572,8 @@ async function publishTrip() {
     return;
   }
 
-  if (!Number.isFinite(price) || price <= 0 || !Number.isInteger(seats)) {
+  if (!Number.isFinite(price) || price <= 0 ||
+      !Number.isInteger(seats) || seats < 1) {
     notify("Проверьте цену и количество мест.");
     return;
   }
@@ -551,6 +587,8 @@ async function publishTrip() {
   }
 
   const button = $("publishButton");
+  if (button.disabled) return;
+
   button.disabled = true;
   button.textContent = "Публикация...";
 
@@ -560,9 +598,9 @@ async function publishTrip() {
       departure_city: departure,
       destination_city: destination,
       departure_time: departureDate.toISOString(),
-      price,
+      price: price,
       available_seats: seats,
-      description
+      description: description
     });
 
     if (result.success === false) {
@@ -570,7 +608,7 @@ async function publishTrip() {
     }
 
     notify("Маршрут успешно опубликован!");
-    alert("Проверьте маршрут через поиск поездок.");
+    alert("Маршрут опубликован!");
 
     $("departure").value = "";
     $("destination").value = "";
@@ -582,23 +620,24 @@ async function publishTrip() {
     alert("Ошибка публикации: " + error.message);
   } finally {
     button.disabled = false;
-    button.textContent = uz ? "Yo‘nalishni joylash" : "Опубликовать маршрут";
+    button.textContent = uz
+      ? "Yo‘nalishni joylash"
+      : "Опубликовать маршрут";
   }
 }
 
-// РУССКИЙ / УЗБЕКСКИЙ
+/* LANGUAGE */
 function toggleLang() {
   uz = !uz;
 
-  const t = uz ? {
+  const translations = uz ? {
     subtitle:"O‘ZBEKISTON BO‘YLAB PREMIUM SAFARLAR",
-    heroText:"Safar toping. Yo‘nalish joylang. Qulay sayohat qiling.",
+    hero:"Safar toping. Yo‘nalish joylang. Qulay sayohat qiling.",
     search:"Safar topish",
     driver:"Men haydovchiman",
     searchTitle:"Safar qidirish",
     from:"Qayerdan",
     to:"Qayerga",
-    date:"Jo‘nash sanasi (ixtiyoriy)",
     available:"Mavjud safarlar",
     register:"Haydovchini ro‘yxatdan o‘tkazish",
     name:"Ismingiz",
@@ -617,13 +656,12 @@ function toggleLang() {
     publishButton:"Yo‘nalishni joylash"
   } : {
     subtitle:"ПРЕМИАЛЬНЫЙ СЕРВИС ПОЕЗДОК ПО УЗБЕКИСТАНУ",
-    heroText:"Находите поездки. Публикуйте маршруты. Путешествуйте удобно.",
+    hero:"Находите поездки. Публикуйте маршруты. Путешествуйте удобно.",
     search:"Найти поездку",
     driver:"Я водитель",
     searchTitle:"Поиск поездки",
     from:"Откуда",
     to:"Куда",
-    date:"Дата отправления (необязательно)",
     available:"Доступные поездки",
     register:"Регистрация водителя",
     name:"Ваше имя",
@@ -642,30 +680,29 @@ function toggleLang() {
     publishButton:"Опубликовать маршрут"
   };
 
-  $("subtitle").textContent = t.subtitle;
-  $("heroText").textContent = t.heroText;
-  $("navSearch").textContent = t.search;
-  $("navDriver").textContent = t.driver;
-  $("searchTitle").textContent = t.searchTitle;
-  $("fromLabel").textContent = t.from;
-  $("toLabel").textContent = t.to;
-  $("dateLabel").textContent = t.date;
-  $("availableTitle").textContent = t.available;
-  $("registerTitle").textContent = t.register;
-  $("nameLabel").textContent = t.name;
-  $("phoneLabel").textContent = t.phone;
-  $("carLabel").textContent = t.car;
-  $("numberLabel").textContent = t.number;
-  $("publishTitle").textContent = t.publish;
-  $("departureLabel").textContent = t.departure;
-  $("destinationLabel").textContent = t.destination;
-  $("departureTimeLabel").textContent = t.time;
-  $("priceLabel").textContent = t.price;
-  $("seatsLabel").textContent = t.seats;
-  $("descriptionLabel").textContent = t.description;
-  $("searchButton").textContent = t.searchButton;
-  $("registerButton").textContent = t.registerButton;
-  $("publishButton").textContent = t.publishButton;
+  $("subtitle").textContent = translations.subtitle;
+  $("heroText").textContent = translations.hero;
+  $("navSearch").textContent = translations.search;
+  $("navDriver").textContent = translations.driver;
+  $("searchTitle").textContent = translations.searchTitle;
+  $("fromLabel").textContent = translations.from;
+  $("toLabel").textContent = translations.to;
+  $("availableTitle").textContent = translations.available;
+  $("registerTitle").textContent = translations.register;
+  $("nameLabel").textContent = translations.name;
+  $("phoneLabel").textContent = translations.phone;
+  $("carLabel").textContent = translations.car;
+  $("numberLabel").textContent = translations.number;
+  $("publishTitle").textContent = translations.publish;
+  $("departureLabel").textContent = translations.departure;
+  $("destinationLabel").textContent = translations.destination;
+  $("departureTimeLabel").textContent = translations.time;
+  $("priceLabel").textContent = translations.price;
+  $("seatsLabel").textContent = translations.seats;
+  $("descriptionLabel").textContent = translations.description;
+  $("searchButton").textContent = translations.searchButton;
+  $("registerButton").textContent = translations.registerButton;
+  $("publishButton").textContent = translations.publishButton;
 }
 </script>
 </body>
